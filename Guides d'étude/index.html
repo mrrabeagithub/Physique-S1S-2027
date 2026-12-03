@@ -97,14 +97,20 @@
 
     <header>
       <h1>Guides d'étude</h1>
-      <div class="resources" data-folder="" aria-live="polite"><p>Aucun guide publié pour le moment.</p></div>
+      <div class="resources" data-folder="" aria-live="polite">
+        <ul>
+          <li><a href="./Guide%20d%C3%A9tude%20-%20Chapitre%202%20%20La%20tension%20%C3%A9lectrique%20Seconde%20S1S.pdf">Chapitre 2 — La tension électrique (PDF)</a></li>
+          <li><a href="./Guide%20d%C3%A9tude%20-%20Chapitre%203%20%20Le%20courant%20%C3%A9lectrique%20Seconde%20S1S.pdf">Chapitre 3 — Le courant électrique (PDF)</a></li>
+          <li><a href="./Guide%20d%C3%A9tude%20-%20Chapitre%204%20%20Conducteurs%20ohmiques%20Seconde%20S1S.pdf">Chapitre 4 — Conducteurs ohmiques (PDF)</a></li>
+        </ul>
+      </div>
     </header>
     <footer>Physique S1S • Année scolaire 2026-2027</footer>
   </main>
   
   <script>
 (async () => {
-  // Discover files on each visit: resource filenames are never hard-coded.
+  // Discover additional guides on each visit.
   const repository = "mrrabeagithub/Physique-S1S-2027";
   const branch = "main";
   const prefix = "Guides d'étude/";
@@ -124,28 +130,22 @@
         .filter(file => !/\.(md|markdown|mdown)$/i.test(file.path))
         .filter(file => !file.path.slice(prefix.length).split("/").some(part => part.startsWith(".") || /^(index\.html?|readme(?:\.md)?)$/i.test(part)))
         .sort((a, b) => a.path.localeCompare(b.path, "fr", { numeric: true }));
-      section.replaceChildren();
-      if (!files.length) {
-        const message = document.createElement("p");
-        message.textContent = "Aucun guide publié pour le moment.";
-        section.append(message);
-        continue;
-      }
-      const list = document.createElement("ul");
+      const list = section.querySelector("ul");
+      const published = new Set(Array.from(list.querySelectorAll("a"), link => new URL(link.href).pathname));
       for (const file of files) {
         const relative = file.path.slice(prefix.length);
         const item = document.createElement("li");
         const link = document.createElement("a");
         // Version resource URLs by Git blob SHA to avoid stale PDF caches.
         link.href = "./" + encodePath(relative) + "?v=" + encodeURIComponent(file.sha);
+        if (published.has(new URL(link.href).pathname)) continue;
         link.textContent = relative;
         item.append(link);
         list.append(item);
       }
-      section.append(list);
     }
   } catch (error) {
-    sections[0].textContent = "La liste des guides est temporairement indisponible.";
+    // The published guide links remain available offline from the API.
   } finally {
     clearTimeout(timeout);
   }
