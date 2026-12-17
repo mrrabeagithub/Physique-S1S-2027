@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fiche de classe interactive N° 2 — Double dérivation (Seconde S1S)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Animated electric current dashes along wires */
+    @keyframes flowForward {
+      from { stroke-dashoffset: 24; }
+      to   { stroke-dashoffset: 0; }
+    }
+    .current-flow {
+      stroke-dasharray: 5 7;
+      animation: flowForward 0.85s linear infinite;
+    }
+    .current-flow-slow {
+      stroke-dasharray: 5 7;
+      animation: flowForward 1.35s linear infinite;
+    }
+
+    /* Subtle pulse for highlighted newly simplified resistor */
+    @keyframes eqPulse {
+      0%, 100% { filter: drop-shadow(0 0 0px rgba(37, 99, 235, 0.2)); }
+      50%      { filter: drop-shadow(0 0 6px rgba(37, 99, 235, 0.55)); }
+    }
+    .eq-highlight {
+      animation: eqPulse 2.2s ease-in-out infinite;
+    }
+
+    input[type="text"].num-input:focus {
+      outline: none;
+    }
+
+    /* ===================================================================== */
+    /* DARK MODE THEME OVERRIDES (Applied only when <html class="dark">)     */
+    /* ===================================================================== */
+    html.dark body {
+      background-color: #0f172a;
+      color: #e2e8f0;
+    }
+    html.dark header {
+      background-color: rgba(15, 23, 42, 0.94);
+      border-color: #334155;
+    }
+    html.dark .bg-white {
+      background-color: #1e293b;
+    }
+    html.dark .bg-slate-50,
+    html.dark .bg-slate-50\/50,
+    html.dark .bg-slate-50\/70 {
+      background-color: rgba(15, 23, 42, 0.65);
+    }
+    html.dark .bg-slate-100 {
+      background-color: #0f172a;
+    }
+    html.dark .bg-slate-200 {
+      background-color: #334155;
+    }
+    html.dark .border-slate-200 {
+      border-color: #334155;
+    }
+    html.dark .border-slate-300 {
+      border-color: #475569;
+    }
+    html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+      border-color: #334155;
+    }
+    html.dark .text-slate-900 { color: #f8fafc; }
+    html.dark .text-slate-800 { color: #f1f5f9; }
+    html.dark .text-slate-700 { color: #cbd5e1; }
+    html.dark .text-slate-600 { color: #94a3b8; }
+    html.dark .text-slate-500 { color: #94a3b8; }
+    html.dark .text-slate-400 { color: #64748b; }
+    html.dark .text-slate-300 { color: #475569; }
+
+    /* Indigo / Blue accents */
+    html.dark .text-indigo-900,
+    html.dark .text-indigo-800,
+    html.dark .text-blue-900,
+    html.dark .text-blue-800 { color: #93c5fd; }
+    html.dark .text-indigo-700,
+    html.dark .text-blue-700 { color: #60a5fa; }
+    html.dark .bg-blue-50,
+    html.dark .bg-blue-50\/70,
+    html.dark .bg-indigo-50 { background-color: rgba(30, 58, 138, 0.35); }
+    html.dark .bg-blue-100,
+    html.dark .bg-indigo-100 { background-color: rgba(30, 64, 175, 0.45); }
+    html.dark .border-blue-100,
+    html.dark .border-blue-200,
+    html.dark .border-indigo-200 { border-color: #1e40af; }
+    html.dark .hover\:bg-blue-100:hover { background-color: rgba(30, 64, 175, 0.55); }
+
+    /* Amber accents */
+    html.dark .bg-amber-50 { background-color: rgba(120, 53, 15, 0.32); }
+    html.dark .hover\:bg-amber-100:hover { background-color: rgba(146, 64, 14, 0.48); }
+    html.dark .border-amber-200 { border-color: #92400e; }
+    html.dark .text-amber-600,
+    html.dark .text-amber-700,
+    html.dark .text-amber-800 { color: #fbbf24; }
+    html.dark .text-amber-900 { color: #fde68a; }
+
+    /* Emerald accents */
+    html.dark .bg-emerald-50,
+    html.dark .bg-emerald-50\/60 { background-color: rgba(6, 78, 59, 0.38); }
+    html.dark .bg-emerald-100\/70,
+    html.dark .hover\:bg-emerald-100:hover { background-color: rgba(6, 95, 70, 0.55); }
+    html.dark .border-emerald-200,
+    html.dark .border-emerald-300 { border-color: #065f46; }
+    html.dark .text-emerald-700,
+    html.dark .text-emerald-800 { color: #34d399; }
+    html.dark .text-emerald-900 { color: #a7f3d0; }
+
+    /* Rose accents */
+    html.dark .bg-rose-50 { background-color: rgba(136, 19, 55, 0.35); }
+    html.dark .border-rose-200 { border-color: #9f1239; }
+    html.dark .border-rose-400 { border-color: #fb7185; }
+    html.dark .text-rose-600,
+    html.dark .text-rose-700 { color: #fda4af; }
+    html.dark .text-rose-800 { color: #fecdd3; }
+
+    /* Interactive hover & form controls */
+    html.dark .hover\:bg-white:hover { background-color: #1e293b; }
+    html.dark .hover\:bg-slate-100:hover { background-color: #334155; }
+    html.dark .hover\:bg-slate-200:hover { background-color: #475569; }
+    html.dark input.num-input,
+    html.dark select {
+      background-color: #0f172a;
+      color: #f8fafc;
+      border-color: #475569;
+    }
+    html.dark input.num-input.bg-emerald-50 {
+      background-color: rgba(6, 78, 59, 0.45);
+      border-color: #10b981;
+    }
+    html.dark input.num-input.bg-rose-50 {
+      background-color: rgba(136, 19, 55, 0.45);
+      border-color: #fb7185;
+    }
+    html.dark input.num-input::placeholder {
+      color: #64748b;
+    }
+    html.dark select option {
+      background-color: #1e293b;
+      color: #f8fafc;
+    }
+    @keyframes eqPulseDark {
+      0%, 100% { filter: drop-shadow(0 0 0px rgba(96, 165, 250, 0.25)); }
+      50%      { filter: drop-shadow(0 0 7px rgba(96, 165, 250, 0.7)); }
+    }
+    html.dark .eq-highlight {
+      animation: eqPulseDark 2.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION & STATUS BAR                                           -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <!-- Title & Subtitle -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-700 text-white flex items-center justify-center font-extrabold text-lg shadow-sm shrink-0">
+          ⚡
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">
+            Fiche de classe interactive N° 2 — Double dérivation
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500">
+            Physique • Seconde S1S • Chapitre 4 : Réseau mixte à 5 conducteurs ohmiques
+          </p>
+        </div>
+      </div>
+
+      <!-- Variant Switcher & Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- 4 Variants Selector -->
+        <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200" role="group" aria-label="Sélection de variante">
+          <span class="text-xs font-semibold text-slate-500 px-2 hidden sm:inline">Série :</span>
+          <button onclick="switchVariant('SA')" id="btn-var-SA" class="var-btn px-2.5 py-1.5 text-xs font-bold rounded-lg transition cursor-pointer">A</button>
+          <button onclick="switchVariant('SB')" id="btn-var-SB" class="var-btn px-2.5 py-1.5 text-xs font-bold rounded-lg transition cursor-pointer">B</button>
+          <button onclick="switchVariant('SC')" id="btn-var-SC" class="var-btn px-2.5 py-1.5 text-xs font-bold rounded-lg transition cursor-pointer">C</button>
+          <button onclick="switchVariant('SD')" id="btn-var-SD" class="var-btn px-2.5 py-1.5 text-xs font-bold rounded-lg transition cursor-pointer">D</button>
+        </div>
+
+        <!-- Teacher Correction Toggle -->
+        <button id="btn-teacher-mode" onclick="toggleTeacherModal()"
+          class="px-3 py-2 rounded-xl text-xs font-semibold border border-blue-200 bg-blue-50 text-blue-800 hover:bg-blue-100 transition flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+          </svg>
+          <span id="teacher-btn-label">Mode Correction</span>
+        </button>
+
+        <!-- Reset Current Variant -->
+        <button onclick="openResetModal()"
+          class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          <span>Réinitialiser</span>
+        </button>
+
+        <!-- Dark / Light Mode Toggle -->
+        <button id="btn-theme-toggle" onclick="toggleTheme()" aria-label="Basculer le mode sombre ou clair"
+          class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 transition flex items-center gap-1.5 cursor-pointer">
+          <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+          <svg id="icon-sun" class="w-4 h-4 hidden text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <span id="theme-btn-label">Sombre</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Global Progress Strip -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 pb-2.5 flex items-center gap-3">
+      <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-600 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%;"></div>
+      </div>
+      <div class="text-xs font-bold text-slate-700 whitespace-nowrap flex items-center gap-2">
+        <span id="progress-count">0 / 21 validés</span>
+        <span id="score-badge" class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">0 %</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN TWO-COLUMN WORKSPACE                                             -->
+  <!-- ===================================================================== -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- =================================================================== -->
+    <!-- LEFT COLUMN (STICKY): GIVEN VALUES & 5-STAGE INTERACTIVE CIRCUIT    -->
+    <!-- =================================================================== -->
+    <section class="lg:col-span-5 lg:sticky lg:top-28 space-y-4">
+
+      <!-- Given Data Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h2 class="text-sm font-bold text-indigo-900 uppercase tracking-wide flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+            Données du circuit
+          </h2>
+          <span id="variant-pill" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+            Seconde SA
+          </span>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+          Une pile maintient une tension constante <strong class="text-slate-900">U<sub>PN</sub> = <span id="val-upn">21</span> V</strong> entre sa borne positive <strong>P</strong> et sa borne négative <strong>N</strong>. Le circuit comporte deux blocs en dérivation placés l'un à la suite de l'autre (entre <strong>A–B</strong> et entre <strong>B–C</strong>).
+        </p>
+
+        <div class="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-3 gap-2 text-center">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl py-1.5 px-2">
+            <div class="text-[11px] font-semibold text-slate-500">R<sub>1</sub></div>
+            <div class="text-sm font-bold text-slate-900"><span id="val-r1">6</span> Ω</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl py-1.5 px-2">
+            <div class="text-[11px] font-semibold text-slate-500">R<sub>2</sub></div>
+            <div class="text-sm font-bold text-slate-900"><span id="val-r2">12</span> Ω</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl py-1.5 px-2">
+            <div class="text-[11px] font-semibold text-slate-500">R<sub>3</sub></div>
+            <div class="text-sm font-bold text-slate-900"><span id="val-r3">6</span> Ω</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl py-1.5 px-2">
+            <div class="text-[11px] font-semibold text-slate-500">R<sub>4</sub></div>
+            <div class="text-sm font-bold text-slate-900"><span id="val-r4">9</span> Ω</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl py-1.5 px-2">
+            <div class="text-[11px] font-semibold text-slate-500">R<sub>5</sub></div>
+            <div class="text-sm font-bold text-slate-900"><span id="val-r5">30</span> Ω</div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl py-1.5 px-2">
+            <div class="text-[11px] font-semibold text-amber-700">Durée t</div>
+            <div class="text-sm font-bold text-amber-900"><span id="val-t">10</span> min</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 5-Stage Circuit Visualizer Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+          <h2 class="text-sm font-bold text-slate-900">Visualiseur des schémas simplifiés</h2>
+          <div class="flex items-center gap-1.5">
+            <button id="toggle-current" onclick="toggleCurrentFlow()"
+              class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition cursor-pointer bg-rose-50 border-rose-200 text-rose-700">
+              Courants : ON
+            </button>
+            <button id="toggle-nodes" onclick="toggleEquipotential()"
+              class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition cursor-pointer bg-slate-100 border-slate-200 text-slate-600">
+              Potentiels : OFF
+            </button>
+          </div>
+        </div>
+
+        <!-- Stage Tabs -->
+        <div class="grid grid-cols-5 gap-1 bg-slate-100 p-1 rounded-xl mb-3">
+          <button onclick="setStage(0)" id="stage-tab-0" class="stage-tab py-1.5 text-[11px] font-bold rounded-lg transition cursor-pointer">Initial</button>
+          <button onclick="setStage(1)" id="stage-tab-1" class="stage-tab py-1.5 text-[11px] font-bold rounded-lg transition cursor-pointer">Sch. 1</button>
+          <button onclick="setStage(2)" id="stage-tab-2" class="stage-tab py-1.5 text-[11px] font-bold rounded-lg transition cursor-pointer">Sch. 2</button>
+          <button onclick="setStage(3)" id="stage-tab-3" class="stage-tab py-1.5 text-[11px] font-bold rounded-lg transition cursor-pointer">Sch. 3</button>
+          <button onclick="setStage(4)" id="stage-tab-4" class="stage-tab py-1.5 text-[11px] font-bold rounded-lg transition cursor-pointer">Sch. 4</button>
+        </div>
+
+        <!-- Dynamic SVG Canvas -->
+        <div id="svg-container" class="w-full bg-slate-50/70 rounded-xl border border-slate-200 p-2 flex items-center justify-center overflow-hidden">
+          <!-- Rendered dynamically by JS -->
+        </div>
+
+        <!-- Stage Description -->
+        <div id="stage-caption" class="mt-2.5 text-xs text-slate-600 bg-blue-50/70 border border-blue-100 rounded-xl px-3 py-2 leading-relaxed">
+          <!-- Dynamic caption -->
+        </div>
+
+        <!-- Component Inspector -->
+        <div id="inspector-bar" class="mt-2 text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+          <span class="italic text-slate-500">Astuce : cliquez sur un résistor du schéma pour l'inspecter.</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- RIGHT COLUMN: INTERACTIVE QUESTIONS (PARTS 1, 2, 3) & SYNTHESIS     -->
+    <!-- =================================================================== -->
+    <section class="lg:col-span-7 space-y-5">
+
+      <!-- ================================================================= -->
+      <!-- PARTIE 1: RESISTANCE EQUIVALENTE                                  -->
+      <!-- ================================================================= -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-indigo-800 to-blue-700 px-4 py-3 text-white flex items-center justify-between gap-2">
+          <h2 class="text-sm sm:text-base font-bold">1. Résistance équivalente du circuit entre P et N</h2>
+          <span class="text-xs font-semibold bg-white/15 px-2.5 py-0.5 rounded-full">
+            Objectif : R<sub>éq</sub> = <span id="target-req">14</span> Ω
+          </span>
+        </div>
+
+        <div class="p-4 space-y-4">
+          <p class="text-xs sm:text-sm text-slate-600">
+            Simplifie le réseau en 4 étapes : identifie d'abord le <strong>type d'association</strong>, puis calcule la résistance équivalente.
+          </p>
+
+          <!-- Step 1.1: R12 -->
+          <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/50 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-sm font-bold text-slate-800">
+                Étape 1 — Associer <span class="text-blue-700">R<sub>1</sub></span> et <span class="text-blue-700">R<sub>2</sub></span> entre A et B → R<sub>12</sub>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="setStage(1)" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 cursor-pointer">Voir Schéma 1</button>
+                <button onclick="toggleHint('hint-r12')" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100 cursor-pointer">Indice</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-medium text-slate-600">Association :</span>
+              <button onclick="selectAssoc('r12','serie')" id="assoc-r12-serie" class="assoc-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-100 cursor-pointer">En série</button>
+              <button onclick="selectAssoc('r12','parallele')" id="assoc-r12-parallele" class="assoc-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-100 cursor-pointer">En dérivation</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="inp-r12" class="text-xs font-semibold text-slate-700">R<sub>12</sub> =</label>
+              <input id="inp-r12" type="text" inputmode="decimal" placeholder="ex. 4"
+                class="num-input w-24 px-2.5 py-1.5 text-sm font-semibold rounded-lg border border-slate-300 bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+              <span class="text-sm font-bold text-slate-700">Ω</span>
+              <button onclick="checkStep('r12')" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer">Vérifier</button>
+              <span id="fb-r12" class="text-xs font-semibold"></span>
+            </div>
+
+            <div id="hint-r12" class="hidden text-xs bg-amber-50 border border-amber-200 text-amber-900 rounded-lg px-3 py-2">
+              R<sub>1</sub> et R<sub>2</sub> sont tous les deux reliés directement entre les mêmes nœuds A et B : ils sont <strong>en dérivation</strong>, donc <strong>1/R<sub>12</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub></strong>.
+            </div>
+            <div id="sol-r12" class="hidden text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-3 py-2 font-medium"></div>
+          </div>
+
+          <!-- Step 1.2: R34 -->
+          <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/50 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-sm font-bold text-slate-800">
+                Étape 2 — Associer <span class="text-blue-700">R<sub>3</sub></span> et <span class="text-blue-700">R<sub>4</sub></span> (branche supérieure B–D–C) → R<sub>34</sub>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="setStage(2)" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 cursor-pointer">Voir Schéma 2</button>
+                <button onclick="toggleHint('hint-r34')" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100 cursor-pointer">Indice</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-medium text-slate-600">Association :</span>
+              <button onclick="selectAssoc('r34','serie')" id="assoc-r34-serie" class="assoc-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-100 cursor-pointer">En série</button>
+              <button onclick="selectAssoc('r34','parallele')" id="assoc-r34-parallele" class="assoc-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-100 cursor-pointer">En dérivation</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="inp-r34" class="text-xs font-semibold text-slate-700">R<sub>34</sub> =</label>
+              <input id="inp-r34" type="text" inputmode="decimal" placeholder="ex. 15"
+                class="num-input w-24 px-2.5 py-1.5 text-sm font-semibold rounded-lg border border-slate-300 bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+              <span class="text-sm font-bold text-slate-700">Ω</span>
+              <button onclick="checkStep('r34')" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer">Vérifier</button>
+              <span id="fb-r34" class="text-xs font-semibold"></span>
+            </div>
+
+            <div id="hint-r34" class="hidden text-xs bg-amber-50 border border-amber-200 text-amber-900 rounded-lg px-3 py-2">
+              R<sub>3</sub> et R<sub>4</sub> se suivent dans la même branche supérieure (le point D n'est pas une bifurcation) : ils sont <strong>en série</strong>, donc <strong>R<sub>34</sub> = R<sub>3</sub> + R<sub>4</sub></strong>.
+            </div>
+            <div id="sol-r34" class="hidden text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-3 py-2 font-medium"></div>
+          </div>
+
+          <!-- Step 1.3: RBC -->
+          <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/50 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-sm font-bold text-slate-800">
+                Étape 3 — Associer <span class="text-blue-700">R<sub>34</sub></span> et <span class="text-blue-700">R<sub>5</sub></span> entre B et C → R<sub>BC</sub>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="setStage(3)" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 cursor-pointer">Voir Schéma 3</button>
+                <button onclick="toggleHint('hint-rbc')" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100 cursor-pointer">Indice</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-medium text-slate-600">Association :</span>
+              <button onclick="selectAssoc('rbc','serie')" id="assoc-rbc-serie" class="assoc-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-100 cursor-pointer">En série</button>
+              <button onclick="selectAssoc('rbc','parallele')" id="assoc-rbc-parallele" class="assoc-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-100 cursor-pointer">En dérivation</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="inp-rbc" class="text-xs font-semibold text-slate-700">R<sub>BC</sub> =</label>
+              <input id="inp-rbc" type="text" inputmode="decimal" placeholder="ex. 10"
+                class="num-input w-24 px-2.5 py-1.5 text-sm font-semibold rounded-lg border border-slate-300 bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+              <span class="text-sm font-bold text-slate-700">Ω</span>
+              <button onclick="checkStep('rbc')" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer">Vérifier</button>
+              <span id="fb-rbc" class="text-xs font-semibold"></span>
+            </div>
+
+            <div id="hint-rbc" class="hidden text-xs bg-amber-50 border border-amber-200 text-amber-900 rounded-lg px-3 py-2">
+              Sur le Schéma 2, la branche supérieure R<sub>34</sub> et la branche inférieure R<sub>5</sub> sont reliées entre B et C : elles sont <strong>en dérivation</strong>, donc <strong>1/R<sub>BC</sub> = 1/R<sub>34</sub> + 1/R<sub>5</sub></strong>.
+            </div>
+            <div id="sol-rbc" class="hidden text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-3 py-2 font-medium"></div>
+          </div>
+
+          <!-- Step 1.4: Req -->
+          <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/50 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-sm font-bold text-slate-800">
+                Étape 4 — Associer <span class="text-blue-700">R<sub>12</sub></span> et <span class="text-blue-700">R<sub>BC</sub></span> entre A et C → R<sub>éq</sub>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="setStage(4)" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 cursor-pointer">Voir Schéma 4</button>
+                <button onclick="toggleHint('hint-req')" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100 cursor-pointer">Indice</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-medium text-slate-600">Association :</span>
+              <button onclick="selectAssoc('req','serie')" id="assoc-req-serie" class="assoc-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-100 cursor-pointer">En série</button>
+              <button onclick="selectAssoc('req','parallele')" id="assoc-req-parallele" class="assoc-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-100 cursor-pointer">En dérivation</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="inp-req" class="text-xs font-semibold text-slate-700">R<sub>éq</sub> =</label>
+              <input id="inp-req" type="text" inputmode="decimal" placeholder="ex. 14"
+                class="num-input w-24 px-2.5 py-1.5 text-sm font-semibold rounded-lg border border-slate-300 bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+              <span class="text-sm font-bold text-slate-700">Ω</span>
+              <button onclick="checkStep('req')" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer">Vérifier</button>
+              <span id="fb-req" class="text-xs font-semibold"></span>
+            </div>
+
+            <div id="hint-req" class="hidden text-xs bg-amber-50 border border-amber-200 text-amber-900 rounded-lg px-3 py-2">
+              Sur le Schéma 3, le courant principal I traverse successivement R<sub>12</sub> puis R<sub>BC</sub> dans une seule boucle : ils sont <strong>en série</strong>, donc <strong>R<sub>éq</sub> = R<sub>12</sub> + R<sub>BC</sub></strong>.
+            </div>
+            <div id="sol-req" class="hidden text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-3 py-2 font-medium"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- PARTIE 2: TENSIONS ET INTENSITES DE COURANT                       -->
+      <!-- ================================================================= -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-indigo-800 to-blue-700 px-4 py-3 text-white flex items-center justify-between gap-2">
+          <h2 class="text-sm sm:text-base font-bold">2. Tensions et intensités de courant</h2>
+          <span class="text-xs font-semibold bg-white/15 px-2.5 py-0.5 rounded-full">Loi d'Ohm, additivité & nœuds</span>
+        </div>
+
+        <div class="p-4 space-y-4">
+
+          <!-- 2.a: Main current I -->
+          <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/50 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-sm font-bold text-slate-800">2.a. Calculer l'intensité I du courant principal débité par la pile.</div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="setStage(4)" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 cursor-pointer">Schéma 4</button>
+                <button onclick="toggleHint('hint-I')" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100 cursor-pointer">Indice</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="inp-I" class="text-xs font-semibold text-slate-700">I =</label>
+              <input id="inp-I" type="text" inputmode="decimal" placeholder="valeur"
+                class="num-input w-24 px-2.5 py-1.5 text-sm font-semibold rounded-lg border border-slate-300 bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+              <select id="unit-I" class="px-2 py-1.5 text-sm font-bold rounded-lg border border-slate-300 bg-white text-slate-800">
+                <option value="">Unité</option>
+                <option value="A">A</option>
+                <option value="V">V</option>
+                <option value="Ohm">Ω</option>
+                <option value="W">W</option>
+              </select>
+              <button onclick="checkStep('I')" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer">Vérifier</button>
+              <span id="fb-I" class="text-xs font-semibold"></span>
+            </div>
+            <div id="hint-I" class="hidden text-xs bg-amber-50 border border-amber-200 text-amber-900 rounded-lg px-3 py-2">
+              D'après le <strong>Schéma 4</strong>, la loi d'Ohm appliquée au dipôle équivalent donne : <strong>I = U<sub>PN</sub> / R<sub>éq</sub></strong>.
+            </div>
+            <div id="sol-I" class="hidden text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-3 py-2 font-medium"></div>
+          </div>
+
+          <!-- 2.b: U_AB, conceptual wire check, and U_BC -->
+          <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/50 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-sm font-bold text-slate-800">2.b. Calculer la tension U<sub>AB</sub> aux bornes du premier bloc (R<sub>12</sub>), justifier U<sub>AC</sub> = U<sub>PN</sub>, puis en déduire U<sub>BC</sub>.</div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="setStage(3); if(!showEquipotential) toggleEquipotential();" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 cursor-pointer">Voir Schéma 3</button>
+                <button onclick="toggleHint('hint-2b')" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100 cursor-pointer">Indice</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="inp-uab" class="text-xs font-semibold text-slate-700 w-10">U<sub>AB</sub> =</label>
+              <input id="inp-uab" type="text" inputmode="decimal" placeholder="valeur"
+                class="num-input w-24 px-2.5 py-1.5 text-sm font-semibold rounded-lg border border-slate-300 bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+              <select id="unit-uab" class="px-2 py-1.5 text-sm font-bold rounded-lg border border-slate-300 bg-white text-slate-800">
+                <option value="">Unité</option>
+                <option value="V">V</option>
+                <option value="A">A</option>
+                <option value="Ohm">Ω</option>
+                <option value="W">W</option>
+              </select>
+              <button onclick="checkStep('uab')" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer">Vérifier</button>
+              <span id="fb-uab" class="text-xs font-semibold"></span>
+            </div>
+
+            <!-- Conceptual Question on Wires PA & CN -->
+            <div class="space-y-1.5">
+              <div class="text-xs font-semibold text-slate-700">Pourquoi a-t-on U<sub>AB</sub> + U<sub>BC</sub> = U<sub>PN</sub> ?</div>
+              <div class="grid grid-cols-1 gap-1.5">
+                <button onclick="checkJustif('wires')" id="just-wires" class="just-btn text-left px-3 py-2 rounded-lg text-xs border border-slate-300 bg-white hover:bg-slate-100 transition cursor-pointer">
+                  Car PA et CN sont des fils de connexion idéaux (U<sub>PA</sub> = U<sub>CN</sub> = 0 V), donc la loi d'additivité donne U<sub>PN</sub> = U<sub>AB</sub> + U<sub>BC</sub>.
+                </button>
+                <button onclick="checkJustif('equal')" id="just-equal" class="just-btn text-left px-3 py-2 rounded-lg text-xs border border-slate-300 bg-white hover:bg-slate-100 transition cursor-pointer">
+                  Car les deux blocs R<sub>12</sub> et R<sub>BC</sub> sont branchés en dérivation entre P et N.
+                </button>
+                <button onclick="checkJustif('zeroB')" id="just-zeroB" class="just-btn text-left px-3 py-2 rounded-lg text-xs border border-slate-300 bg-white hover:bg-slate-100 transition cursor-pointer">
+                  Car le courant s'annule au point B entre les deux blocs.
+                </button>
+              </div>
+              <div id="fb-justif" class="text-xs font-semibold"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <label for="inp-ubc" class="text-xs font-semibold text-slate-700 w-10">U<sub>BC</sub> =</label>
+              <input id="inp-ubc" type="text" inputmode="decimal" placeholder="valeur"
+                class="num-input w-24 px-2.5 py-1.5 text-sm font-semibold rounded-lg border border-slate-300 bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+              <span class="text-sm font-bold text-slate-700">V</span>
+              <button onclick="checkStep('ubc')" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer">Vérifier</button>
+              <span id="fb-ubc" class="text-xs font-semibold"></span>
+            </div>
+
+            <div id="hint-2b" class="hidden text-xs bg-amber-50 border border-amber-200 text-amber-900 rounded-lg px-3 py-2">
+              Sur le <strong>Schéma 3</strong>, R<sub>12</sub> est traversé par le courant principal I : <strong>U<sub>AB</sub> = R<sub>12</sub> · I</strong>. Puis, comme U<sub>PA</sub> = U<sub>CN</sub> = 0 V, on obtient <strong>U<sub>BC</sub> = U<sub>PN</sub> − U<sub>AB</sub></strong> (vérifiable par R<sub>BC</sub> · I).
+            </div>
+            <div id="sol-2b" class="hidden text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-3 py-2 font-medium"></div>
+          </div>
+
+          <!-- 2.c: Block 1 currents I1 & I2 -->
+          <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/50 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-sm font-bold text-slate-800">2.c. Calculer les intensités I<sub>1</sub> et I<sub>2</sub> traversant R<sub>1</sub> et R<sub>2</sub>, puis vérifier la loi des nœuds en A.</div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="setStage(0)" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 cursor-pointer">Schéma initial</button>
+                <button onclick="toggleHint('hint-2c')" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100 cursor-pointer">Indice</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <label for="inp-i1" class="text-xs font-semibold text-slate-700 w-9">I<sub>1</sub> =</label>
+                <input id="inp-i1" type="text" inputmode="decimal" placeholder="valeur"
+                  class="num-input w-20 px-2.5 py-1.5 text-sm font-semibold rounded-lg border border-slate-300 bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+                <span class="text-sm font-bold text-slate-700">A</span>
+                <button onclick="checkStep('i1')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer">OK</button>
+                <span id="fb-i1" class="text-xs font-semibold w-full"></span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <label for="inp-i2" class="text-xs font-semibold text-slate-700 w-9">I<sub>2</sub> =</label>
+                <input id="inp-i2" type="text" inputmode="decimal" placeholder="valeur"
+                  class="num-input w-20 px-2.5 py-1.5 text-sm font-semibold rounded-lg border border-slate-300 bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+                <span class="text-sm font-bold text-slate-700">A</span>
+                <button onclick="checkStep('i2')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer">OK</button>
+                <span id="fb-i2" class="text-xs font-semibold w-full"></span>
+              </div>
+            </div>
+
+            <div id="check-kcl-A" class="text-xs px-3 py-2 rounded-lg border border-slate-200 bg-white text-slate-500">
+              Vérif. Loi des nœuds au nœud A : I<sub>1</sub> + I<sub>2</sub> = I
+            </div>
+
+            <div id="hint-2c" class="hidden text-xs bg-amber-50 border border-amber-200 text-amber-900 rounded-lg px-3 py-2">
+              R<sub>1</sub> et R<sub>2</sub> sont en dérivation entre A et B : ils ont la même tension <strong>U<sub>AB</sub></strong> à leurs bornes. Donc <strong>I<sub>1</sub> = U<sub>AB</sub> / R<sub>1</sub></strong> et <strong>I<sub>2</sub> = U<sub>AB</sub> / R<sub>2</sub></strong>.
+            </div>
+            <div id="sol-2c" class="hidden text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-3 py-2 font-medium"></div>
+          </div>
+
+          <!-- 2.d: Block 2 currents I34 & I5 -->
+          <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/50 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-sm font-bold text-slate-800">2.d. Calculer l'intensité I<sub>34</sub> (branche R<sub>3</sub>–R<sub>4</sub>) et l'intensité I<sub>5</sub> (dans R<sub>5</sub>), puis vérifier la loi des nœuds en B.</div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="setStage(2)" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 cursor-pointer">Schéma 2</button>
+                <button onclick="toggleHint('hint-2d')" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100 cursor-pointer">Indice</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <label for="inp-i34" class="text-xs font-semibold text-slate-700 w-9">I<sub>34</sub> =</label>
+                <input id="inp-i34" type="text" inputmode="decimal" placeholder="valeur"
+                  class="num-input w-20 px-2.5 py-1.5 text-sm font-semibold rounded-lg border border-slate-300 bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+                <span class="text-sm font-bold text-slate-700">A</span>
+                <button onclick="checkStep('i34')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer">OK</button>
+                <span id="fb-i34" class="text-xs font-semibold w-full"></span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <label for="inp-i5" class="text-xs font-semibold text-slate-700 w-9">I<sub>5</sub> =</label>
+                <input id="inp-i5" type="text" inputmode="decimal" placeholder="valeur"
+                  class="num-input w-20 px-2.5 py-1.5 text-sm font-semibold rounded-lg border border-slate-300 bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+                <span class="text-sm font-bold text-slate-700">A</span>
+                <button onclick="checkStep('i5')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer">OK</button>
+                <span id="fb-i5" class="text-xs font-semibold w-full"></span>
+              </div>
+            </div>
+
+            <div id="check-kcl-B" class="text-xs px-3 py-2 rounded-lg border border-slate-200 bg-white text-slate-500">
+              Vérif. Loi des nœuds au nœud B : I<sub>34</sub> + I<sub>5</sub> = I (le courant se recombine en B puis se partage à nouveau !)
+            </div>
+
+            <div id="hint-2d" class="hidden text-xs bg-amber-50 border border-amber-200 text-amber-900 rounded-lg px-3 py-2">
+              Sur le <strong>Schéma 2</strong>, R<sub>34</sub> et R<sub>5</sub> sont en dérivation entre B et C sous la tension <strong>U<sub>BC</sub></strong> : <strong>I<sub>34</sub> = U<sub>BC</sub> / R<sub>34</sub></strong> et <strong>I<sub>5</sub> = U<sub>BC</sub> / R<sub>5</sub></strong>.
+            </div>
+            <div id="sol-2d" class="hidden text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-3 py-2 font-medium"></div>
+          </div>
+
+          <!-- 2.e: Voltages U3 (U_BD) and U4 (U_DC) -->
+          <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/50 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-sm font-bold text-slate-800">2.e. En déduire les tensions U<sub>3</sub> (U<sub>BD</sub>) et U<sub>4</sub> (U<sub>DC</sub>) aux bornes de R<sub>3</sub> et R<sub>4</sub>.</div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="setStage(0)" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 cursor-pointer">Schéma initial</button>
+                <button onclick="toggleHint('hint-2e')" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100 cursor-pointer">Indice</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <label for="inp-u3" class="text-xs font-semibold text-slate-700 w-9">U<sub>3</sub> =</label>
+                <input id="inp-u3" type="text" inputmode="decimal" placeholder="valeur"
+                  class="num-input w-20 px-2.5 py-1.5 text-sm font-semibold rounded-lg border border-slate-300 bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+                <span class="text-sm font-bold text-slate-700">V</span>
+                <button onclick="checkStep('u3')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer">OK</button>
+                <span id="fb-u3" class="text-xs font-semibold w-full"></span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <label for="inp-u4" class="text-xs font-semibold text-slate-700 w-9">U<sub>4</sub> =</label>
+                <input id="inp-u4" type="text" inputmode="decimal" placeholder="valeur"
+                  class="num-input w-20 px-2.5 py-1.5 text-sm font-semibold rounded-lg border border-slate-300 bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+                <span class="text-sm font-bold text-slate-700">V</span>
+                <button onclick="checkStep('u4')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer">OK</button>
+                <span id="fb-u4" class="text-xs font-semibold w-full"></span>
+              </div>
+            </div>
+
+            <div id="check-kvl-BC" class="text-xs px-3 py-2 rounded-lg border border-slate-200 bg-white text-slate-500">
+              Vérif. Additivité entre B et C : U<sub>3</sub> + U<sub>4</sub> = U<sub>BC</sub>
+            </div>
+
+            <div id="hint-2e" class="hidden text-xs bg-amber-50 border border-amber-200 text-amber-900 rounded-lg px-3 py-2">
+              R<sub>3</sub> et R<sub>4</sub> sont en série et traversés par le même courant <strong>I<sub>34</sub></strong> : <strong>U<sub>3</sub> = R<sub>3</sub> · I<sub>34</sub></strong> et <strong>U<sub>4</sub> = R<sub>4</sub> · I<sub>34</sub></strong>.
+            </div>
+            <div id="sol-2e" class="hidden text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-3 py-2 font-medium"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- PARTIE 3: PUISSANCE ET ENERGIE                                    -->
+      <!-- ================================================================= -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-indigo-800 to-blue-700 px-4 py-3 text-white flex items-center justify-between gap-2">
+          <h2 class="text-sm sm:text-base font-bold">3. Puissance et énergie électriques</h2>
+          <span class="text-xs font-semibold bg-white/15 px-2.5 py-0.5 rounded-full">Effet Joule & conversion</span>
+        </div>
+
+        <div class="p-4 space-y-4">
+          <!-- 3.a: Total Power -->
+          <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/50 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-sm font-bold text-slate-800">3.a. Déterminer la puissance électrique totale P dissipée dans le circuit.</div>
+              <button onclick="toggleHint('hint-P')" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100 cursor-pointer">Indice</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="inp-P" class="text-xs font-semibold text-slate-700 w-10">P =</label>
+              <input id="inp-P" type="text" inputmode="decimal" placeholder="valeur"
+                class="num-input w-24 px-2.5 py-1.5 text-sm font-semibold rounded-lg border border-slate-300 bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+              <select id="unit-P" class="px-2 py-1.5 text-sm font-bold rounded-lg border border-slate-300 bg-white text-slate-800">
+                <option value="">Unité</option>
+                <option value="W">W</option>
+                <option value="J">J</option>
+                <option value="V">V</option>
+                <option value="A">A</option>
+              </select>
+              <button onclick="checkStep('P')" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer">Vérifier</button>
+              <span id="fb-P" class="text-xs font-semibold"></span>
+            </div>
+            <div id="hint-P" class="hidden text-xs bg-amber-50 border border-amber-200 text-amber-900 rounded-lg px-3 py-2">
+              D'après le <strong>Schéma 4</strong> : <strong>P = U<sub>PN</sub> · I</strong> (ou <strong>P = R<sub>éq</sub> · I²</strong>).
+            </div>
+            <div id="sol-P" class="hidden text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-3 py-2 font-medium"></div>
+          </div>
+
+          <!-- 3.b: Conversion + Energy -->
+          <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50/50 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-sm font-bold text-slate-800">
+                3.b. Calculer l'énergie électrique consommée pendant <span id="q3b-t" class="text-blue-700">10</span> minutes.
+              </div>
+              <button onclick="toggleHint('hint-E')" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100 cursor-pointer">Indice</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="inp-ts" class="text-xs font-semibold text-slate-700">Conversion en secondes : t =</label>
+              <input id="inp-ts" type="text" inputmode="decimal" placeholder="ex. 600"
+                class="num-input w-24 px-2.5 py-1.5 text-sm font-semibold rounded-lg border border-slate-300 bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+              <span class="text-sm font-bold text-slate-700">s</span>
+              <button onclick="checkStep('ts')" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer">Vérifier</button>
+              <span id="fb-ts" class="text-xs font-semibold"></span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="inp-E" class="text-xs font-semibold text-slate-700 w-10">E =</label>
+              <input id="inp-E" type="text" inputmode="decimal" placeholder="valeur"
+                class="num-input w-28 px-2.5 py-1.5 text-sm font-semibold rounded-lg border border-slate-300 bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+              <select id="unit-E" class="px-2 py-1.5 text-sm font-bold rounded-lg border border-slate-300 bg-white text-slate-800">
+                <option value="">Unité</option>
+                <option value="J">J</option>
+                <option value="kJ">kJ</option>
+                <option value="W">W</option>
+              </select>
+              <button onclick="checkStep('E')" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer">Vérifier</button>
+              <span id="fb-E" class="text-xs font-semibold"></span>
+            </div>
+
+            <div id="hint-E" class="hidden text-xs bg-amber-50 border border-amber-200 text-amber-900 rounded-lg px-3 py-2">
+              Convertis la durée en secondes (<strong>1 min = 60 s</strong>), puis applique <strong>E = P · t</strong>. Tu peux exprimer E en <strong>J</strong> ou en <strong>kJ</strong> !
+            </div>
+            <div id="sol-E" class="hidden text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-3 py-2 font-medium"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- LIVE SYNTHESIS TABLE                                              -->
+      <!-- ================================================================= -->
+      <div class="bg-white rounded-2xl border border-emerald-200 shadow-sm overflow-hidden">
+        <div class="bg-emerald-700 px-4 py-2.5 text-white flex items-center justify-between">
+          <h2 class="text-sm font-bold">Tableau de synthèse (se complète automatiquement)</h2>
+          <span id="synth-variant-label" class="text-xs bg-white/15 px-2.5 py-0.5 rounded-full font-semibold">Série A</span>
+        </div>
+        <div class="overflow-x-auto p-3">
+          <table class="w-full text-xs text-center border-collapse">
+            <thead>
+              <tr class="bg-emerald-50 text-emerald-900 border-b border-emerald-200">
+                <th class="py-2 px-2 text-left font-bold">Grandeur</th>
+                <th class="py-2 px-2 font-bold">R<sub>1</sub></th>
+                <th class="py-2 px-2 font-bold">R<sub>2</sub></th>
+                <th class="py-2 px-2 font-bold">R<sub>3</sub></th>
+                <th class="py-2 px-2 font-bold">R<sub>4</sub></th>
+                <th class="py-2 px-2 font-bold">R<sub>5</sub></th>
+                <th class="py-2 px-2 font-bold bg-emerald-100/70">Total</th>
+              </tr>
+            </thead>
+            <tbody id="synthesis-tbody" class="divide-y divide-slate-200">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto px-6 py-4 mt-4 border-t border-slate-200 flex flex-wrap items-center justify-between text-xs text-slate-500 gap-2">
+    <span><em>Par Rabih A.G.</em> — Fiche de classe interactive N° 2 (Chapitre 4)</span>
+    <span id="footer-code" class="font-bold text-slate-700">Seconde SA — Physique</span>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- CUSTOM MODAL (Replaces alert() / confirm())                           -->
+  <!-- ===================================================================== -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-5 space-y-3">
+      <h3 id="modal-title" class="text-base font-bold text-slate-900">Confirmation</h3>
+      <p id="modal-body" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Annuler</button>
+        <button id="modal-confirm-btn" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 cursor-pointer">Confirmer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC                                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. EXACT DATA FOR 4 FRESH VARIANTS (A, B, C, D)
+    //    Topology: (R1 // R2) between A-B  IN SERIES WITH  ((R3 + R4) // R5) between B-C
+    // =========================================================================
+    const VARIANTS = {
+      SA: {
+        code: 'SA', name: 'Série A', footer: 'Seconde SA — Physique',
+        Upn: 21, R1: 6, R2: 12, R3: 6, R4: 9, R5: 30, tMin: 10,
+        R12: 4, R34: 15, RBC: 10, Req: 14,
+        I: 1.5, Uab: 6, Ubc: 15,
+        I1: 1, I2: 0.5, I34: 1, I5: 0.5,
+        U3: 6, U4: 9,
+        P: 31.5, tSec: 600, E: 18900
+      },
+      SB: {
+        code: 'SB', name: 'Série B', footer: 'Seconde SB — Physique',
+        Upn: 36, R1: 10, R2: 15, R3: 5, R4: 15, R5: 30, tMin: 5,
+        R12: 6, R34: 20, RBC: 12, Req: 18,
+        I: 2, Uab: 12, Ubc: 24,
+        I1: 1.2, I2: 0.8, I34: 1.2, I5: 0.8,
+        U3: 6, U4: 18,
+        P: 72, tSec: 300, E: 21600
+      },
+      SC: {
+        code: 'SC', name: 'Série C', footer: 'Seconde SC — Physique',
+        Upn: 35, R1: 10, R2: 40, R3: 4, R4: 6, R5: 15, tMin: 8,
+        R12: 8, R34: 10, RBC: 6, Req: 14,
+        I: 2.5, Uab: 20, Ubc: 15,
+        I1: 2, I2: 0.5, I34: 1.5, I5: 1,
+        U3: 6, U4: 9,
+        P: 87.5, tSec: 480, E: 42000
+      },
+      SD: {
+        code: 'SD', name: 'Série D', footer: 'Seconde SD — Physique',
+        Upn: 18, R1: 6, R2: 3, R3: 4, R4: 8, R5: 6, tMin: 15,
+        R12: 2, R34: 12, RBC: 4, Req: 6,
+        I: 3, Uab: 6, Ubc: 12,
+        I1: 1, I2: 2, I34: 1, I5: 2,
+        U3: 4, U4: 8,
+        P: 54, tSec: 900, E: 48600
+      }
+    };
+
+    // Expected association types for Part 1
+    const EXPECTED_ASSOC = {
+      r12: 'parallele',
+      r34: 'serie',
+      rbc: 'parallele',
+      req: 'serie'
+    };
+
+    // All 21 tracked validation keys (4 associations + 16 numerical + 1 justification)
+    const ALL_STEPS = [
+      'assoc_r12', 'r12', 'assoc_r34', 'r34', 'assoc_rbc', 'rbc', 'assoc_req', 'req',
+      'I', 'uab', 'justif', 'ubc', 'i1', 'i2', 'i34', 'i5', 'u3', 'u4', 'P', 'ts', 'E'
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    let currentVarKey = 'SA';
+    let currentStage = 0;
+    let showCurrents = true;
+    let showEquipotential = false;
+    let teacherMode = false;
+    let darkMode = false;
+
+    const progressByVar = {};
+    function initVariantProgress(key) {
+      progressByVar[key] = { solved: {}, assocChoice: {} };
+    }
+    Object.keys(VARIANTS).forEach(initVariantProgress);
+
+    // Format number in French style (comma decimal, narrow space thousands)
+    function fmt(n) {
+      if (Number.isInteger(n)) {
+        return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u202F');
+      }
+      const rounded = Math.round(n * 100) / 100;
+      return rounded.toString().replace('.', ',');
+    }
+
+    // Parse French or English decimal input safely
+    function parseNum(str) {
+      if (!str || typeof str !== 'string') return NaN;
+      const cleaned = str.trim().replace(/\s+/g, '').replace(',', '.');
+      if (cleaned === '') return NaN;
+      return Number(cleaned);
+    }
+
+    // Theme switching helper (Light / Dark)
+    function applyTheme(isDark) {
+      darkMode = isDark;
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+      document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+      document.getElementById('theme-btn-label').textContent = isDark ? 'Clair' : 'Sombre';
+      try {
+        localStorage.setItem('fiche2_ch4_theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+      renderCircuitSVG();
+    }
+
+    function toggleTheme() {
+      applyTheme(!darkMode);
+    }
+
+    // =========================================================================
+    // 3. VARIANT SWITCHING & RENDERING
+    // =========================================================================
+    function switchVariant(key) {
+      currentVarKey = key;
+      const v = VARIANTS[key];
+
+      Object.keys(VARIANTS).forEach(k => {
+        const btn = document.getElementById('btn-var-' + k);
+        if (k === key) {
+          btn.className = 'var-btn px-2.5 py-1.5 text-xs font-bold rounded-lg transition cursor-pointer bg-indigo-700 text-white shadow-sm';
+        } else {
+          btn.className = 'var-btn px-2.5 py-1.5 text-xs font-bold rounded-lg transition cursor-pointer text-slate-600 hover:bg-white';
+        }
+      });
+
+      document.getElementById('variant-pill').textContent = 'Seconde ' + v.code;
+      document.getElementById('val-upn').textContent = fmt(v.Upn);
+      document.getElementById('val-r1').textContent = fmt(v.R1);
+      document.getElementById('val-r2').textContent = fmt(v.R2);
+      document.getElementById('val-r3').textContent = fmt(v.R3);
+      document.getElementById('val-r4').textContent = fmt(v.R4);
+      document.getElementById('val-r5').textContent = fmt(v.R5);
+      document.getElementById('val-t').textContent = fmt(v.tMin);
+      document.getElementById('target-req').textContent = fmt(v.Req);
+      document.getElementById('q3b-t').textContent = fmt(v.tMin);
+      document.getElementById('synth-variant-label').textContent = v.name + ' (' + v.code + ')';
+      document.getElementById('footer-code').textContent = v.footer;
+
+      if (teacherMode) {
+        fillTeacherSolutions();
+      } else {
+        clearVisualInputsOnly();
+        restoreVariantUI();
+      }
+      renderCircuitSVG();
+      updateProgressAndSynthesis();
+    }
+
+    function clearVisualInputsOnly() {
+      const inputIds = ['r12','r34','rbc','req','I','uab','ubc','i1','i2','i34','i5','u3','u4','P','ts','E'];
+      inputIds.forEach(id => {
+        const el = document.getElementById('inp-' + id);
+        if (el) {
+          el.value = '';
+          el.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50');
+        }
+        const fb = document.getElementById('fb-' + id);
+        if (fb) fb.innerHTML = '';
+      });
+      ['I','uab','P','E'].forEach(u => {
+        const sel = document.getElementById('unit-' + u);
+        if (sel) sel.value = '';
+      });
+      ['r12','r34','rbc','req'].forEach(k => {
+        ['serie','parallele'].forEach(t => {
+          const b = document.getElementById(`assoc-${k}-${t}`);
+          if (b) b.className = 'assoc-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-100 cursor-pointer';
+        });
+      });
+      ['wires','equal','zeroB'].forEach(j => {
+        const b = document.getElementById('just-' + j);
+        if (b) b.className = 'just-btn text-left px-3 py-2 rounded-lg text-xs border border-slate-300 bg-white hover:bg-slate-100 transition cursor-pointer';
+      });
+      document.getElementById('fb-justif').innerHTML = '';
+      ['r12','r34','rbc','req','I','2b','2c','2d','2e','P','E'].forEach(s => {
+        const box = document.getElementById('sol-' + s);
+        if (box) box.classList.add('hidden');
+      });
+    }
+
+    function restoreVariantUI() {
+      const state = progressByVar[currentVarKey];
+      const v = VARIANTS[currentVarKey];
+      const valMap = {
+        r12: v.R12, r34: v.R34, rbc: v.RBC, req: v.Req,
+        I: v.I, uab: v.Uab, ubc: v.Ubc,
+        i1: v.I1, i2: v.I2, i34: v.I34, i5: v.I5,
+        u3: v.U3, u4: v.U4, P: v.P, ts: v.tSec, E: v.E
+      };
+      const unitMap = { I: 'A', uab: 'V', P: 'W', E: 'J' };
+
+      ['r12','r34','rbc','req'].forEach(k => {
+        if (state.assocChoice[k]) {
+          applyAssocStyle(k, state.assocChoice[k], state.assocChoice[k] === EXPECTED_ASSOC[k]);
+        }
+      });
+
+      Object.keys(valMap).forEach(k => {
+        if (state.solved[k]) {
+          const inp = document.getElementById('inp-' + k);
+          if (inp) {
+            inp.value = fmt(valMap[k]);
+            inp.classList.add('border-emerald-500', 'bg-emerald-50');
+          }
+          if (unitMap[k]) document.getElementById('unit-' + k).value = unitMap[k];
+          document.getElementById('fb-' + k).innerHTML = '<span class="text-emerald-700">✓ Correct</span>';
+        }
+      });
+
+      if (state.solved.justif) {
+        const b = document.getElementById('just-wires');
+        b.className = 'just-btn text-left px-3 py-2 rounded-lg text-xs border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold cursor-pointer';
+        document.getElementById('fb-justif').innerHTML = '<span class="text-emerald-700">✓ Exact !</span>';
+      }
+      updateVerificationBadges();
+    }
+
+    // =========================================================================
+    // 4. INTERACTIVE 5-STAGE SVG CIRCUIT RENDERER
+    //    Battery on left (P top-left, N bottom-left), clockwise current I:
+    //    P -> A -> [Block 1: R1 // R2] -> B -> [Block 2: (R3 - D - R4) // R5] -> C -> N
+    // =========================================================================
+    function setStage(idx) {
+      currentStage = idx;
+      for (let i = 0; i <= 4; i++) {
+        const tab = document.getElementById('stage-tab-' + i);
+        if (i === idx) {
+          tab.className = 'stage-tab py-1.5 text-[11px] font-bold rounded-lg transition cursor-pointer bg-indigo-700 text-white shadow-sm';
+        } else {
+          tab.className = 'stage-tab py-1.5 text-[11px] font-bold rounded-lg transition cursor-pointer text-slate-600 hover:bg-white';
+        }
+      }
+      renderCircuitSVG();
+    }
+
+    function toggleCurrentFlow() {
+      showCurrents = !showCurrents;
+      const btn = document.getElementById('toggle-current');
+      if (showCurrents) {
+        btn.textContent = 'Courants : ON';
+        btn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition cursor-pointer bg-rose-50 border-rose-200 text-rose-700';
+      } else {
+        btn.textContent = 'Courants : OFF';
+        btn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition cursor-pointer bg-slate-100 border-slate-200 text-slate-600';
+      }
+      renderCircuitSVG();
+    }
+
+    function toggleEquipotential() {
+      showEquipotential = !showEquipotential;
+      const btn = document.getElementById('toggle-nodes');
+      if (showEquipotential) {
+        btn.textContent = 'Potentiels : ON';
+        btn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition cursor-pointer bg-emerald-50 border-emerald-300 text-emerald-800';
+      } else {
+        btn.textContent = 'Potentiels : OFF';
+        btn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition cursor-pointer bg-slate-100 border-slate-200 text-slate-600';
+      }
+      renderCircuitSVG();
+    }
+
+    function inspectComponent(compKey) {
+      const v = VARIANTS[currentVarKey];
+      const st = progressByVar[currentVarKey].solved;
+      const rev = teacherMode;
+
+      const info = {
+        R1:  { label: 'R₁', R: v.R1, U: (rev || st.uab) ? fmt(v.Uab) + ' V' : '?', I: (rev || st.i1) ? fmt(v.I1) + ' A' : '?', P: (rev || (st.uab && st.i1)) ? fmt(v.Uab * v.I1) + ' W' : '?' },
+        R2:  { label: 'R₂', R: v.R2, U: (rev || st.uab) ? fmt(v.Uab) + ' V' : '?', I: (rev || st.i2) ? fmt(v.I2) + ' A' : '?', P: (rev || (st.uab && st.i2)) ? fmt(v.Uab * v.I2) + ' W' : '?' },
+        R3:  { label: 'R₃', R: v.R3, U: (rev || st.u3)  ? fmt(v.U3)  + ' V' : '?', I: (rev || st.i34) ? fmt(v.I34) + ' A' : '?', P: (rev || (st.u3 && st.i34)) ? fmt(v.U3 * v.I34) + ' W' : '?' },
+        R4:  { label: 'R₄', R: v.R4, U: (rev || st.u4)  ? fmt(v.U4)  + ' V' : '?', I: (rev || st.i34) ? fmt(v.I34) + ' A' : '?', P: (rev || (st.u4 && st.i34)) ? fmt(v.U4 * v.I34) + ' W' : '?' },
+        R5:  { label: 'R₅', R: v.R5, U: (rev || st.ubc) ? fmt(v.Ubc) + ' V' : '?', I: (rev || st.i5) ? fmt(v.I5) + ' A' : '?', P: (rev || (st.ubc && st.i5)) ? fmt(v.Ubc * v.I5) + ' W' : '?' },
+        R12: { label: 'R₁₂ (R₁ ∥ R₂)', R: (rev || st.r12) ? v.R12 : '?', U: (rev || st.uab) ? fmt(v.Uab) + ' V' : '?', I: (rev || st.I) ? fmt(v.I) + ' A' : '?', P: (rev || (st.uab && st.I)) ? fmt(v.Uab * v.I) + ' W' : '?' },
+        R34: { label: 'R₃₄ (R₃ + R₄)', R: (rev || st.r34) ? v.R34 : '?', U: (rev || st.ubc) ? fmt(v.Ubc) + ' V' : '?', I: (rev || st.i34) ? fmt(v.I34) + ' A' : '?', P: (rev || (st.ubc && st.i34)) ? fmt(v.Ubc * v.I34) + ' W' : '?' },
+        RBC: { label: 'R_BC (R₃₄ ∥ R₅)', R: (rev || st.rbc) ? v.RBC : '?', U: (rev || st.ubc) ? fmt(v.Ubc) + ' V' : '?', I: (rev || st.I) ? fmt(v.I) + ' A' : '?', P: (rev || (st.ubc && st.I)) ? fmt(v.Ubc * v.I) + ' W' : '?' },
+        Req: { label: 'R_éq (Total)', R: (rev || st.req) ? v.Req : '?', U: fmt(v.Upn) + ' V', I: (rev || st.I) ? fmt(v.I) + ' A' : '?', P: (rev || st.P) ? fmt(v.P) + ' W' : '?' }
+      };
+
+      const c = info[compKey];
+      if (!c) return;
+      const rTxt = c.R === '?' ? '?' : fmt(c.R) + ' Ω';
+      document.getElementById('inspector-bar').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between w-full gap-2">
+          <span class="font-bold text-indigo-800">Dipôle ${c.label}</span>
+          <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200">R = ${rTxt}</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200">U = ${c.U}</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200">I = ${c.I}</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200">P = ${c.P}</span>
+          </div>
+        </div>`;
+    }
+
+    function renderCircuitSVG() {
+      const v = VARIANTS[currentVarKey];
+      const st = progressByVar[currentVarKey].solved;
+      const showVal = (k, val) => (teacherMode || st[k]) ? `${fmt(val)} Ω` : '? Ω';
+
+      // Theme-aware SVG palette
+      const wireBase  = darkMode ? '#e2e8f0' : '#1e293b';
+      const colPA     = showEquipotential ? (darkMode ? '#34d399' : '#059669') : wireBase;
+      const colB      = showEquipotential ? (darkMode ? '#c084fc' : '#7c3aed') : wireBase;
+      const colCN     = showEquipotential ? (darkMode ? '#38bdf8' : '#0284c7') : wireBase;
+      const inkMain   = darkMode ? '#f8fafc' : '#0f172a';
+      const inkSub    = darkMode ? '#94a3b8' : '#475569';
+      const voltBlue  = darkMode ? '#60a5fa' : '#2563eb';
+      const currRed   = darkMode ? '#f87171' : '#dc2626';
+      const flowRed   = darkMode ? '#f87171' : '#ef4444';
+      const resFill   = darkMode ? '#1e293b' : '#ffffff';
+      const resStroke = darkMode ? '#cbd5e1' : '#0f172a';
+      const eqFill    = darkMode ? '#1e3a8a' : '#dbeafe';
+      const eqStroke  = darkMode ? '#60a5fa' : '#1d4ed8';
+      const eqTitle   = darkMode ? '#e0f2fe' : '#1e40af';
+      const eqValCol  = darkMode ? '#93c5fd' : '#1d4ed8';
+      const wPot      = showEquipotential ? 3 : 2.2;
+
+      let svg = `<svg viewBox="0 0 460 245" class="w-full max-w-[460px] h-auto select-none">
+        <defs>
+          <marker id="arrRed" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+            <path d="M0,0.5 L6,3.5 L0,6.5 z" fill="${currRed}"/>
+          </marker>
+        </defs>`;
+
+      // Left vertical dry cell (x=42, P top at y=102, N bottom at y=212)
+      // Positive terminal (+ long thin) at top y=148, Negative (- short thick) at bottom y=166
+      svg += `
+        <!-- Battery (Pile) on left -->
+        <line x1="42" y1="102" x2="42" y2="148" stroke="${colPA}" stroke-width="${wPot}" />
+        <line x1="20" y1="148" x2="64" y2="148" stroke="${inkMain}" stroke-width="2.4" stroke-linecap="round" />
+        <line x1="30" y1="166" x2="54" y2="166" stroke="${inkMain}" stroke-width="4.5" stroke-linecap="round" />
+        <line x1="42" y1="166" x2="42" y2="212" stroke="${colCN}" stroke-width="${wPot}" />
+        <text x="12" y="142" font-size="13" font-weight="800" fill="${currRed}">+</text>
+        <text x="15" y="178" font-size="13" font-weight="800" fill="${inkSub}">−</text>
+        <text x="26" y="96" font-size="13" font-weight="800" fill="${colPA}">P</text>
+        <text x="26" y="224" font-size="13" font-weight="800" fill="${colCN}">N</text>
+        <text x="5" y="126" font-size="10.5" font-weight="700" fill="${voltBlue}">${fmt(v.Upn)} V</text>
+
+        <!-- Bottom return wire C(422,102) -> (422,212) -> N(42,212) -->
+        <polyline points="422,102 422,212 42,212" fill="none" stroke="${colCN}" stroke-width="${wPot}" />
+        <!-- Entry wire P(42,102) -> A(88,102) -->
+        <line x1="42" y1="102" x2="88" y2="102" stroke="${colPA}" stroke-width="${wPot}" />
+      `;
+
+      // Animated return current along bottom wire
+      if (showCurrents) {
+        svg += `
+          <path d="M 42 102 L 88 102" fill="none" stroke="${flowRed}" stroke-width="2.2" class="current-flow" opacity="0.72" />
+          <path d="M 422 102 L 422 212 L 42 212" fill="none" stroke="${flowRed}" stroke-width="2.2" class="current-flow" opacity="0.65" />
+          <line x1="50" y1="92" x2="77" y2="92" stroke="${currRed}" stroke-width="1.8" marker-end="url(#arrRed)" />
+          <text x="63" y="85" text-anchor="middle" font-size="11" font-weight="800" fill="${currRed}">I</text>
+        `;
+      }
+
+      if (currentStage === 0) {
+        // STAGE 0: INITIAL CIRCUIT — (R1 // R2) + ((R3 - D - R4) // R5)
+        svg += `
+          <!-- Block 1 (A=88 to 192) -->
+          <polyline points="88,102 88,54 192,54 192,102" fill="none" stroke="${wireBase}" stroke-width="2.2" />
+          <polyline points="88,102 88,150 192,150 192,102" fill="none" stroke="${wireBase}" stroke-width="2.2" />
+
+          <!-- Bridge B (192 to 238) -->
+          <line x1="192" y1="102" x2="238" y2="102" stroke="${colB}" stroke-width="${wPot}" />
+
+          <!-- Block 2 (238 to C=422) -->
+          <polyline points="238,102 238,54 422,54 422,102" fill="none" stroke="${wireBase}" stroke-width="2.2" />
+          <polyline points="238,102 238,150 422,150 422,102" fill="none" stroke="${wireBase}" stroke-width="2.2" />
+
+          ${showCurrents ? `
+            <path d="M 88 102 L 88 54 L 192 54 L 192 102" fill="none" stroke="${flowRed}" stroke-width="1.6" class="current-flow-slow" opacity="0.6" />
+            <path d="M 88 102 L 88 150 L 192 150 L 192 102" fill="none" stroke="${flowRed}" stroke-width="1.6" class="current-flow-slow" opacity="0.6" />
+            <path d="M 192 102 L 238 102" fill="none" stroke="${flowRed}" stroke-width="2.2" class="current-flow" opacity="0.72" />
+            <path d="M 238 102 L 238 54 L 422 54 L 422 102" fill="none" stroke="${flowRed}" stroke-width="1.6" class="current-flow-slow" opacity="0.6" />
+            <path d="M 238 102 L 238 150 L 422 150 L 422 102" fill="none" stroke="${flowRed}" stroke-width="1.6" class="current-flow-slow" opacity="0.6" />
+
+            <!-- Branch current arrows -->
+            <line x1="94" y1="43" x2="112" y2="43" stroke="${currRed}" stroke-width="1.5" marker-end="url(#arrRed)" />
+            <text x="103" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="${currRed}">I₁</text>
+            <line x1="94" y1="162" x2="112" y2="162" stroke="${currRed}" stroke-width="1.5" marker-end="url(#arrRed)" />
+            <text x="103" y="175" text-anchor="middle" font-size="10" font-weight="700" fill="${currRed}">I₂</text>
+            <line x1="201" y1="92" x2="226" y2="92" stroke="${currRed}" stroke-width="1.7" marker-end="url(#arrRed)" />
+            <text x="214" y="85" text-anchor="middle" font-size="10.5" font-weight="800" fill="${currRed}">I</text>
+            <line x1="244" y1="43" x2="262" y2="43" stroke="${currRed}" stroke-width="1.5" marker-end="url(#arrRed)" />
+            <text x="253" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="${currRed}">I₃₄</text>
+            <line x1="250" y1="162" x2="274" y2="162" stroke="${currRed}" stroke-width="1.5" marker-end="url(#arrRed)" />
+            <text x="262" y="175" text-anchor="middle" font-size="10" font-weight="700" fill="${currRed}">I₅</text>
+          ` : ''}
+
+          <!-- R1 -->
+          <g onclick="inspectComponent('R1')" class="cursor-pointer">
+            <rect x="115" y="42" width="50" height="24" rx="4" fill="${resFill}" stroke="${resStroke}" stroke-width="2" />
+            <text x="140" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="${inkMain}">R₁</text>
+          </g>
+          <text x="140" y="35" text-anchor="middle" font-size="9.5" font-weight="600" fill="${inkSub}">${fmt(v.R1)} Ω</text>
+
+          <!-- R2 -->
+          <g onclick="inspectComponent('R2')" class="cursor-pointer">
+            <rect x="115" y="138" width="50" height="24" rx="4" fill="${resFill}" stroke="${resStroke}" stroke-width="2" />
+            <text x="140" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="${inkMain}">R₂</text>
+          </g>
+          <text x="140" y="176" text-anchor="middle" font-size="9.5" font-weight="600" fill="${inkSub}">${fmt(v.R2)} Ω</text>
+
+          <!-- R3 -->
+          <g onclick="inspectComponent('R3')" class="cursor-pointer">
+            <rect x="264" y="42" width="46" height="24" rx="4" fill="${resFill}" stroke="${resStroke}" stroke-width="2" />
+            <text x="287" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="${inkMain}">R₃</text>
+          </g>
+          <text x="287" y="35" text-anchor="middle" font-size="9.5" font-weight="600" fill="${inkSub}">${fmt(v.R3)} Ω</text>
+
+          <!-- Node D between R3 and R4 -->
+          <circle cx="330" cy="54" r="3.5" fill="${inkMain}" />
+          <text x="330" y="43" text-anchor="middle" font-size="11.5" font-weight="800" fill="${inkMain}">D</text>
+
+          <!-- R4 -->
+          <g onclick="inspectComponent('R4')" class="cursor-pointer">
+            <rect x="350" y="42" width="46" height="24" rx="4" fill="${resFill}" stroke="${resStroke}" stroke-width="2" />
+            <text x="373" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="${inkMain}">R₄</text>
+          </g>
+          <text x="373" y="35" text-anchor="middle" font-size="9.5" font-weight="600" fill="${inkSub}">${fmt(v.R4)} Ω</text>
+
+          <!-- R5 -->
+          <g onclick="inspectComponent('R5')" class="cursor-pointer">
+            <rect x="300" y="138" width="60" height="24" rx="4" fill="${resFill}" stroke="${resStroke}" stroke-width="2" />
+            <text x="330" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="${inkMain}">R₅</text>
+          </g>
+          <text x="330" y="176" text-anchor="middle" font-size="9.5" font-weight="600" fill="${inkSub}">${fmt(v.R5)} Ω</text>
+
+          <!-- Main Nodes A, B, C -->
+          <circle cx="88" cy="102" r="4" fill="${colPA}" />
+          <text x="76" y="119" text-anchor="middle" font-size="12.5" font-weight="800" fill="${colPA}">A</text>
+          <circle cx="215" cy="102" r="4" fill="${colB}" />
+          <text x="215" y="121" text-anchor="middle" font-size="12.5" font-weight="800" fill="${colB}">B</text>
+          <circle cx="422" cy="102" r="4" fill="${colCN}" />
+          <text x="436" y="106" text-anchor="start" font-size="12.5" font-weight="800" fill="${colCN}">C</text>
+        `;
+      } else if (currentStage === 1) {
+        // STAGE 1: R12 in series with ((R3 + R4) // R5)
+        svg += `
+          <line x1="88" y1="102" x2="238" y2="102" stroke="${wireBase}" stroke-width="2.2" />
+          <line x1="192" y1="102" x2="238" y2="102" stroke="${colB}" stroke-width="${wPot}" />
+          <polyline points="238,102 238,54 422,54 422,102" fill="none" stroke="${wireBase}" stroke-width="2.2" />
+          <polyline points="238,102 238,150 422,150 422,102" fill="none" stroke="${wireBase}" stroke-width="2.2" />
+
+          ${showCurrents ? `
+            <path d="M 88 102 L 238 102" fill="none" stroke="${flowRed}" stroke-width="2.2" class="current-flow" opacity="0.7" />
+            <path d="M 238 102 L 238 54 L 422 54 L 422 102" fill="none" stroke="${flowRed}" stroke-width="1.6" class="current-flow-slow" opacity="0.6" />
+            <path d="M 238 102 L 238 150 L 422 150 L 422 102" fill="none" stroke="${flowRed}" stroke-width="1.6" class="current-flow-slow" opacity="0.6" />
+          ` : ''}
+
+          <!-- Highlighted R12 -->
+          <g onclick="inspectComponent('R12')" class="cursor-pointer eq-highlight">
+            <rect x="108" y="84" width="68" height="36" rx="5" fill="${eqFill}" stroke="${eqStroke}" stroke-width="2.5" />
+            <text x="142" y="100" text-anchor="middle" font-size="11.5" font-weight="800" fill="${eqTitle}">R₁₂</text>
+            <text x="142" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="${eqValCol}">${showVal('r12', v.R12)}</text>
+          </g>
+
+          <!-- R3, D, R4, R5 -->
+          <g onclick="inspectComponent('R3')" class="cursor-pointer">
+            <rect x="264" y="42" width="46" height="24" rx="4" fill="${resFill}" stroke="${resStroke}" stroke-width="2" />
+            <text x="287" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="${inkMain}">R₃</text>
+          </g>
+          <circle cx="330" cy="54" r="3.5" fill="${inkMain}" />
+          <text x="330" y="43" text-anchor="middle" font-size="11" font-weight="800" fill="${inkMain}">D</text>
+          <g onclick="inspectComponent('R4')" class="cursor-pointer">
+            <rect x="350" y="42" width="46" height="24" rx="4" fill="${resFill}" stroke="${resStroke}" stroke-width="2" />
+            <text x="373" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="${inkMain}">R₄</text>
+          </g>
+          <g onclick="inspectComponent('R5')" class="cursor-pointer">
+            <rect x="300" y="138" width="60" height="24" rx="4" fill="${resFill}" stroke="${resStroke}" stroke-width="2" />
+            <text x="330" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="${inkMain}">R₅</text>
+          </g>
+
+          <circle cx="88" cy="102" r="4" fill="${colPA}" />
+          <text x="88" y="122" text-anchor="middle" font-size="12.5" font-weight="800" fill="${colPA}">A</text>
+          <circle cx="215" cy="102" r="4" fill="${colB}" />
+          <text x="215" y="122" text-anchor="middle" font-size="12.5" font-weight="800" fill="${colB}">B</text>
+          <circle cx="422" cy="102" r="4" fill="${colCN}" />
+          <text x="436" y="106" text-anchor="start" font-size="12.5" font-weight="800" fill="${colCN}">C</text>
+        `;
+      } else if (currentStage === 2) {
+        // STAGE 2: R12 in series with (R34 // R5)
+        svg += `
+          <line x1="88" y1="102" x2="238" y2="102" stroke="${wireBase}" stroke-width="2.2" />
+          <line x1="192" y1="102" x2="238" y2="102" stroke="${colB}" stroke-width="${wPot}" />
+          <polyline points="238,102 238,54 422,54 422,102" fill="none" stroke="${wireBase}" stroke-width="2.2" />
+          <polyline points="238,102 238,150 422,150 422,102" fill="none" stroke="${wireBase}" stroke-width="2.2" />
+
+          ${showCurrents ? `
+            <path d="M 88 102 L 238 102" fill="none" stroke="${flowRed}" stroke-width="2.2" class="current-flow" opacity="0.7" />
+            <path d="M 238 102 L 238 54 L 422 54 L 422 102" fill="none" stroke="${flowRed}" stroke-width="1.6" class="current-flow-slow" opacity="0.6" />
+            <path d="M 238 102 L 238 150 L 422 150 L 422 102" fill="none" stroke="${flowRed}" stroke-width="1.6" class="current-flow-slow" opacity="0.6" />
+            <line x1="252" y1="43" x2="276" y2="43" stroke="${currRed}" stroke-width="1.5" marker-end="url(#arrRed)" />
+            <text x="264" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="${currRed}">I₃₄</text>
+            <line x1="252" y1="162" x2="276" y2="162" stroke="${currRed}" stroke-width="1.5" marker-end="url(#arrRed)" />
+            <text x="264" y="175" text-anchor="middle" font-size="10" font-weight="700" fill="${currRed}">I₅</text>
+          ` : ''}
+
+          <g onclick="inspectComponent('R12')" class="cursor-pointer">
+            <rect x="110" y="88" width="64" height="28" rx="4" fill="${resFill}" stroke="${resStroke}" stroke-width="2" />
+            <text x="142" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="${inkMain}">R₁₂</text>
+          </g>
+
+          <!-- Highlighted R34 -->
+          <g onclick="inspectComponent('R34')" class="cursor-pointer eq-highlight">
+            <rect x="294" y="36" width="72" height="36" rx="5" fill="${eqFill}" stroke="${eqStroke}" stroke-width="2.5" />
+            <text x="330" y="52" text-anchor="middle" font-size="11.5" font-weight="800" fill="${eqTitle}">R₃₄</text>
+            <text x="330" y="66" text-anchor="middle" font-size="9.5" font-weight="700" fill="${eqValCol}">${showVal('r34', v.R34)}</text>
+          </g>
+
+          <g onclick="inspectComponent('R5')" class="cursor-pointer">
+            <rect x="298" y="136" width="64" height="28" rx="4" fill="${resFill}" stroke="${resStroke}" stroke-width="2" />
+            <text x="330" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="${inkMain}">R₅ (${fmt(v.R5)}Ω)</text>
+          </g>
+
+          <circle cx="88" cy="102" r="4" fill="${colPA}" />
+          <text x="88" y="122" text-anchor="middle" font-size="12.5" font-weight="800" fill="${colPA}">A</text>
+          <circle cx="215" cy="102" r="4" fill="${colB}" />
+          <text x="215" y="122" text-anchor="middle" font-size="12.5" font-weight="800" fill="${colB}">B</text>
+          <circle cx="422" cy="102" r="4" fill="${colCN}" />
+          <text x="436" y="106" text-anchor="start" font-size="12.5" font-weight="800" fill="${colCN}">C</text>
+        `;
+      } else if (currentStage === 3) {
+        // STAGE 3: R12 in series with RBC
+        svg += `
+          <line x1="88" y1="102" x2="422" y2="102" stroke="${wireBase}" stroke-width="2.2" />
+          <line x1="210" y1="102" x2="262" y2="102" stroke="${colB}" stroke-width="${wPot}" />
+
+          ${showCurrents ? `
+            <path d="M 88 102 L 422 102" fill="none" stroke="${flowRed}" stroke-width="2.2" class="current-flow" opacity="0.7" />
+          ` : ''}
+
+          <g onclick="inspectComponent('R12')" class="cursor-pointer">
+            <rect x="118" y="84" width="76" height="36" rx="4" fill="${resFill}" stroke="${resStroke}" stroke-width="2" />
+            <text x="156" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="${inkMain}">R₁₂</text>
+            <text x="156" y="114" text-anchor="middle" font-size="9.5" font-weight="600" fill="${inkSub}">${showVal('r12', v.R12)}</text>
+          </g>
+
+          <!-- Highlighted RBC -->
+          <g onclick="inspectComponent('RBC')" class="cursor-pointer eq-highlight">
+            <rect x="282" y="84" width="78" height="36" rx="5" fill="${eqFill}" stroke="${eqStroke}" stroke-width="2.5" />
+            <text x="321" y="100" text-anchor="middle" font-size="11.5" font-weight="800" fill="${eqTitle}">R_BC</text>
+            <text x="321" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="${eqValCol}">${showVal('rbc', v.RBC)}</text>
+          </g>
+
+          <circle cx="88" cy="102" r="4" fill="${colPA}" />
+          <text x="88" y="124" text-anchor="middle" font-size="12.5" font-weight="800" fill="${colPA}">A</text>
+          <circle cx="238" cy="102" r="4" fill="${colB}" />
+          <text x="238" y="124" text-anchor="middle" font-size="12.5" font-weight="800" fill="${colB}">B</text>
+          <circle cx="422" cy="102" r="4" fill="${colCN}" />
+          <text x="436" y="106" text-anchor="start" font-size="12.5" font-weight="800" fill="${colCN}">C</text>
+        `;
+      } else {
+        // STAGE 4: Single equivalent resistor Req
+        svg += `
+          <line x1="88" y1="102" x2="422" y2="102" stroke="${wireBase}" stroke-width="2.2" />
+
+          ${showCurrents ? `
+            <path d="M 88 102 L 422 102" fill="none" stroke="${flowRed}" stroke-width="2.4" class="current-flow" opacity="0.72" />
+            <text x="255" y="198" text-anchor="middle" font-size="12" font-weight="800" fill="${currRed}">Courant principal : I = ${(teacherMode || st.I) ? fmt(v.I) + ' A' : '?'}</text>
+          ` : ''}
+
+          <!-- Highlighted Req -->
+          <g onclick="inspectComponent('Req')" class="cursor-pointer eq-highlight">
+            <rect x="208" y="80" width="94" height="44" rx="6" fill="${eqFill}" stroke="${eqStroke}" stroke-width="2.6" />
+            <text x="255" y="99" text-anchor="middle" font-size="12.5" font-weight="800" fill="${eqTitle}">R_éq</text>
+            <text x="255" y="116" text-anchor="middle" font-size="10.5" font-weight="700" fill="${eqValCol}">${showVal('req', v.Req)}</text>
+          </g>
+
+          <circle cx="88" cy="102" r="4" fill="${colPA}" />
+          <text x="88" y="124" text-anchor="middle" font-size="12.5" font-weight="800" fill="${colPA}">A</text>
+          <circle cx="422" cy="102" r="4" fill="${colCN}" />
+          <text x="436" y="106" text-anchor="start" font-size="12.5" font-weight="800" fill="${colCN}">C</text>
+        `;
+      }
+
+      if (showEquipotential) {
+        svg += `<text x="232" y="232" text-anchor="middle" font-size="10" font-weight="700" fill="${colCN}">Fils idéaux : P ≡ A (U_PA = 0 V) et C ≡ N (U_CN = 0 V) ⇒ U_AC = U_PN</text>`;
+      }
+
+      svg += `</svg>`;
+      document.getElementById('svg-container').innerHTML = svg;
+
+      const captions = [
+        `<strong>Schéma initial :</strong> Deux blocs en dérivation placés en série ! Observe le nœud <strong>B</strong> : I₁ et I₂ se recombinent en I avant de se séparer à nouveau en I₃₄ et I₅.`,
+        `<strong>Schéma 1 :</strong> R₁ et R₂ en dérivation entre A et B sont remplacés par <strong class="text-blue-700">R₁₂</strong>.`,
+        `<strong>Schéma 2 :</strong> R₃ et R₄ en série dans la branche supérieure sont remplacés par <strong class="text-blue-700">R₃₄</strong>. Utile pour <em>2.d (I₃₄ et I₅)</em>.`,
+        `<strong>Schéma 3 :</strong> R₃₄ et R₅ en dérivation entre B et C sont remplacés par <strong class="text-blue-700">R_BC</strong>. Utile pour <em>1 (Étape 4) et 2.b (U_AB, U_BC)</em>.`,
+        `<strong>Schéma 4 :</strong> Circuit réduit à une seule résistance équivalente <strong class="text-blue-700">R_éq</strong> entre P et N. Utile pour <em>2.a (courant I) et 3.a (puissance P)</em>.`
+      ];
+      document.getElementById('stage-caption').innerHTML = captions[currentStage];
+    }
+
+    // =========================================================================
+    // 5. VALIDATION ENGINE
+    // =========================================================================
+    function toggleHint(id) {
+      document.getElementById(id).classList.toggle('hidden');
+    }
+
+    function applyAssocStyle(stepKey, chosen, isCorrect) {
+      ['serie', 'parallele'].forEach(t => {
+        const b = document.getElementById(`assoc-${stepKey}-${t}`);
+        if (t === chosen) {
+          b.className = isCorrect
+            ? 'assoc-btn px-3 py-1.5 rounded-lg text-xs font-bold border-2 border-emerald-500 bg-emerald-50 text-emerald-800 cursor-pointer'
+            : 'assoc-btn px-3 py-1.5 rounded-lg text-xs font-bold border-2 border-rose-400 bg-rose-50 text-rose-800 cursor-pointer';
+        } else {
+          b.className = 'assoc-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-100 text-slate-600 cursor-pointer';
+        }
+      });
+    }
+
+    function selectAssoc(stepKey, choice) {
+      if (teacherMode) return;
+      const isCorrect = choice === EXPECTED_ASSOC[stepKey];
+      const state = progressByVar[currentVarKey];
+      state.assocChoice[stepKey] = choice;
+      applyAssocStyle(stepKey, choice, isCorrect);
+
+      if (isCorrect) {
+        state.solved['assoc_' + stepKey] = true;
+      } else {
+        delete state.solved['assoc_' + stepKey];
+        document.getElementById('fb-' + stepKey).innerHTML = '<span class="text-rose-600">✗ Revois le type d\'association !</span>';
+      }
+      updateProgressAndSynthesis();
+    }
+
+    function checkJustif(choice) {
+      if (teacherMode) return;
+      const state = progressByVar[currentVarKey];
+      ['wires', 'equal', 'zeroB'].forEach(j => {
+        const b = document.getElementById('just-' + j);
+        b.className = 'just-btn text-left px-3 py-2 rounded-lg text-xs border border-slate-300 bg-white hover:bg-slate-100 transition cursor-pointer';
+      });
+      const chosenBtn = document.getElementById('just-' + choice);
+      if (choice === 'wires') {
+        chosenBtn.className = 'just-btn text-left px-3 py-2 rounded-lg text-xs border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold cursor-pointer';
+        document.getElementById('fb-justif').innerHTML = '<span class="text-emerald-700">✓ Exact ! U_PA = U_CN = 0 V, donc U_PN = U_AB + U_BC.</span>';
+        state.solved.justif = true;
+      } else {
+        chosenBtn.className = 'just-btn text-left px-3 py-2 rounded-lg text-xs border-2 border-rose-400 bg-rose-50 text-rose-800 font-semibold cursor-pointer';
+        const msg = choice === 'equal'
+          ? '✗ Non, sur le Schéma 3 les blocs R₁₂ et R_BC sont placés l\'un après l\'autre (en série) !'
+          : '✗ Au contraire : au point B, les courants I₁ et I₂ se réunissent pour reformer le courant principal I !';
+        document.getElementById('fb-justif').innerHTML = `<span class="text-rose-600">${msg}</span>`;
+        delete state.solved.justif;
+      }
+      updateProgressAndSynthesis();
+    }
+
+    function checkStep(key) {
+      if (teacherMode) return;
+      const v = VARIANTS[currentVarKey];
+      const inp = document.getElementById('inp-' + key);
+      const fb = document.getElementById('fb-' + key);
+      const raw = parseNum(inp.value);
+
+      if (Number.isNaN(raw)) {
+        fb.innerHTML = '<span class="text-amber-600">Entre une valeur numérique.</span>';
+        return;
+      }
+
+      const requiredUnits = { I: 'A', uab: 'V', P: 'W' };
+      if (requiredUnits[key]) {
+        const u = document.getElementById('unit-' + key).value;
+        if (!u) {
+          fb.innerHTML = '<span class="text-amber-600">Choisis aussi l\'unité !</span>';
+          return;
+        }
+        if (u !== requiredUnits[key]) {
+          inp.classList.remove('border-emerald-500', 'bg-emerald-50');
+          inp.classList.add('border-rose-400', 'bg-rose-50');
+          fb.innerHTML = '<span class="text-rose-600">✗ Mauvaise unité choisie !</span>';
+          return;
+        }
+      }
+
+      // Energy accepts both J and kJ
+      if (key === 'E') {
+        const u = document.getElementById('unit-E').value;
+        if (!u) {
+          fb.innerHTML = '<span class="text-amber-600">Choisis l\'unité (J ou kJ) !</span>';
+          return;
+        }
+        const okJ  = (u === 'J'  && Math.abs(raw - v.E) < 0.05);
+        const okKJ = (u === 'kJ' && Math.abs(raw - v.E / 1000) < 0.01);
+        if (okJ || okKJ) {
+          markCorrect(key, `✓ Correct ! E = ${fmt(v.E)} J = ${fmt(v.E / 1000)} kJ`);
+        } else {
+          markIncorrect(key, '✗ Vérifie E = P × t (avec t en secondes).');
+        }
+        return;
+      }
+
+      const targets = {
+        r12: v.R12, r34: v.R34, rbc: v.RBC, req: v.Req,
+        I: v.I, uab: v.Uab, ubc: v.Ubc,
+        i1: v.I1, i2: v.I2, i34: v.I34, i5: v.I5,
+        u3: v.U3, u4: v.U4, P: v.P, ts: v.tSec
+      };
+
+      const expected = targets[key];
+      const tol = Math.max(0.01, Math.abs(expected) * 0.005);
+
+      if (Math.abs(raw - expected) <= tol) {
+        markCorrect(key, '✓ Bravo, c\'est exact !');
+        if (key === 'r12') setStage(1);
+        if (key === 'r34') setStage(2);
+        if (key === 'rbc') setStage(3);
+        if (key === 'req') setStage(4);
+      } else {
+        let tip = '✗ Essaie encore (clique sur Indice si besoin).';
+        if (key === 'r12' && Math.abs(raw - (v.R1 + v.R2)) < 0.1) tip = '✗ R₁ et R₂ sont en dérivation, pas en série !';
+        if (key === 'r12' && Math.abs(raw - (1 / v.R12)) < 0.01) tip = '✗ N\'oublie pas d\'inverser 1/R₁₂ à la fin !';
+        if (key === 'rbc' && Math.abs(raw - (v.R34 + v.R5)) < 0.1) tip = '✗ R₃₄ et R₅ sont en dérivation entre B et C !';
+        if (key === 'rbc' && Math.abs(raw - (1 / v.RBC)) < 0.01) tip = '✗ N\'oublie pas d\'inverser 1/R_BC à la fin !';
+        markIncorrect(key, tip);
+      }
+    }
+
+    function markCorrect(key, msg) {
+      const inp = document.getElementById('inp-' + key);
+      inp.classList.remove('border-rose-400', 'bg-rose-50');
+      inp.classList.add('border-emerald-500', 'bg-emerald-50');
+      document.getElementById('fb-' + key).innerHTML = `<span class="text-emerald-700">${msg}</span>`;
+      progressByVar[currentVarKey].solved[key] = true;
+      renderCircuitSVG();
+      updateVerificationBadges();
+      updateProgressAndSynthesis();
+    }
+
+    function markIncorrect(key, msg) {
+      const inp = document.getElementById('inp-' + key);
+      inp.classList.remove('border-emerald-500', 'bg-emerald-50');
+      inp.classList.add('border-rose-400', 'bg-rose-50');
+      document.getElementById('fb-' + key).innerHTML = `<span class="text-rose-600">${msg}</span>`;
+      delete progressByVar[currentVarKey].solved[key];
+      updateProgressAndSynthesis();
+    }
+
+    function updateVerificationBadges() {
+      const v = VARIANTS[currentVarKey];
+      const st = progressByVar[currentVarKey].solved;
+
+      const kclA = document.getElementById('check-kcl-A');
+      if (teacherMode || (st.i1 && st.i2)) {
+        kclA.className = 'text-xs px-3 py-2 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-900 font-semibold';
+        kclA.innerHTML = `✓ Nœud A vérifié : ${fmt(v.I1)} + ${fmt(v.I2)} = <strong>${fmt(v.I)} A</strong> = I`;
+      } else {
+        kclA.className = 'text-xs px-3 py-2 rounded-lg border border-slate-200 bg-white text-slate-500';
+        kclA.innerHTML = 'Vérif. Loi des nœuds au nœud A : I<sub>1</sub> + I<sub>2</sub> = I';
+      }
+
+      const kclB = document.getElementById('check-kcl-B');
+      if (teacherMode || (st.i34 && st.i5)) {
+        kclB.className = 'text-xs px-3 py-2 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-900 font-semibold';
+        kclB.innerHTML = `✓ Nœud B vérifié : ${fmt(v.I34)} + ${fmt(v.I5)} = <strong>${fmt(v.I)} A</strong> = I`;
+      } else {
+        kclB.className = 'text-xs px-3 py-2 rounded-lg border border-slate-200 bg-white text-slate-500';
+        kclB.innerHTML = 'Vérif. Loi des nœuds au nœud B : I<sub>34</sub> + I<sub>5</sub> = I (le courant se recombine en B puis se partage à nouveau !)';
+      }
+
+      const kvlBC = document.getElementById('check-kvl-BC');
+      if (teacherMode || (st.u3 && st.u4)) {
+        kvlBC.className = 'text-xs px-3 py-2 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-900 font-semibold';
+        kvlBC.innerHTML = `✓ Additivité vérifiée : ${fmt(v.U3)} + ${fmt(v.U4)} = <strong>${fmt(v.Ubc)} V</strong> = U<sub>BC</sub>`;
+      } else {
+        kvlBC.className = 'text-xs px-3 py-2 rounded-lg border border-slate-200 bg-white text-slate-500';
+        kvlBC.innerHTML = 'Vérif. Additivité entre B et C : U<sub>3</sub> + U<sub>4</sub> = U<sub>BC</sub>';
+      }
+    }
+
+    // =========================================================================
+    // 6. PROGRESS BAR & DYNAMIC SYNTHESIS TABLE
+    // =========================================================================
+    function updateProgressAndSynthesis() {
+      const v = VARIANTS[currentVarKey];
+      const st = progressByVar[currentVarKey].solved;
+      const totalChecks = ALL_STEPS.length; // 21
+      const doneCount = teacherMode ? totalChecks : ALL_STEPS.filter(k => st[k]).length;
+      const pct = Math.round((doneCount / totalChecks) * 100);
+
+      document.getElementById('progress-bar').style.width = pct + '%';
+      document.getElementById('progress-count').textContent = `${doneCount} / ${totalChecks} validés`;
+      document.getElementById('score-badge').textContent = pct + ' %';
+
+      const cell = (cond, val) => (teacherMode || cond)
+        ? `<span class="font-bold text-emerald-800">${val}</span>`
+        : `<span class="text-slate-300">—</span>`;
+
+      const p1 = v.Uab * v.I1, p2 = v.Uab * v.I2, p3 = v.U3 * v.I34, p4 = v.U4 * v.I34, p5 = v.Ubc * v.I5;
+
+      document.getElementById('synthesis-tbody').innerHTML = `
+        <tr>
+          <td class="py-2 px-2 text-left font-semibold text-slate-700">R (Ω)</td>
+          <td>${fmt(v.R1)}</td><td>${fmt(v.R2)}</td><td>${fmt(v.R3)}</td><td>${fmt(v.R4)}</td><td>${fmt(v.R5)}</td>
+          <td class="bg-emerald-50/60">${cell(st.req, fmt(v.Req))}</td>
+        </tr>
+        <tr>
+          <td class="py-2 px-2 text-left font-semibold text-slate-700">U (V)</td>
+          <td>${cell(st.uab, fmt(v.Uab))}</td>
+          <td>${cell(st.uab, fmt(v.Uab))}</td>
+          <td>${cell(st.u3, fmt(v.U3))}</td>
+          <td>${cell(st.u4, fmt(v.U4))}</td>
+          <td>${cell(st.ubc, fmt(v.Ubc))}</td>
+          <td class="bg-emerald-50/60 font-bold text-slate-800">${fmt(v.Upn)}</td>
+        </tr>
+        <tr>
+          <td class="py-2 px-2 text-left font-semibold text-slate-700">I (A)</td>
+          <td>${cell(st.i1, fmt(v.I1))}</td>
+          <td>${cell(st.i2, fmt(v.I2))}</td>
+          <td>${cell(st.i34, fmt(v.I34))}</td>
+          <td>${cell(st.i34, fmt(v.I34))}</td>
+          <td>${cell(st.i5, fmt(v.I5))}</td>
+          <td class="bg-emerald-50/60">${cell(st.I, fmt(v.I))}</td>
+        </tr>
+        <tr>
+          <td class="py-2 px-2 text-left font-semibold text-slate-700">P (W)</td>
+          <td>${cell(st.uab && st.i1, fmt(p1))}</td>
+          <td>${cell(st.uab && st.i2, fmt(p2))}</td>
+          <td>${cell(st.u3 && st.i34, fmt(p3))}</td>
+          <td>${cell(st.u4 && st.i34, fmt(p4))}</td>
+          <td>${cell(st.ubc && st.i5, fmt(p5))}</td>
+          <td class="bg-emerald-50/60">${cell(st.P, fmt(v.P))}</td>
+        </tr>
+      `;
+    }
+
+    // =========================================================================
+    // 7. TEACHER CORRECTION MODE & CUSTOM MODAL
+    // =========================================================================
+    function openModal(title, body, onConfirm) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').textContent = body;
+      const btn = document.getElementById('modal-confirm-btn');
+      btn.onclick = () => { closeModal(); onConfirm(); };
+      const modal = document.getElementById('custom-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('custom-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleTeacherModal() {
+      if (!teacherMode) {
+        openModal(
+          'Activer le Mode Correction ?',
+          'Toutes les réponses détaillées, formules et le tableau de synthèse de la série active seront affichés pour la correction en classe.',
+          () => {
+            teacherMode = true;
+            document.getElementById('teacher-btn-label').textContent = 'Quitter Correction';
+            document.getElementById('btn-teacher-mode').className = 'px-3 py-2 rounded-xl text-xs font-bold border border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700 transition flex items-center gap-1.5 cursor-pointer';
+            fillTeacherSolutions();
+            renderCircuitSVG();
+            updateProgressAndSynthesis();
+          }
+        );
+      } else {
+        teacherMode = false;
+        document.getElementById('teacher-btn-label').textContent = 'Mode Correction';
+        document.getElementById('btn-teacher-mode').className = 'px-3 py-2 rounded-xl text-xs font-semibold border border-blue-200 bg-blue-50 text-blue-800 hover:bg-blue-100 transition flex items-center gap-1.5 cursor-pointer';
+        clearVisualInputsOnly();
+        restoreVariantUI();
+        renderCircuitSVG();
+        updateProgressAndSynthesis();
+      }
+    }
+
+    function fillTeacherSolutions() {
+      const v = VARIANTS[currentVarKey];
+      const valMap = {
+        r12: v.R12, r34: v.R34, rbc: v.RBC, req: v.Req,
+        I: v.I, uab: v.Uab, ubc: v.Ubc,
+        i1: v.I1, i2: v.I2, i34: v.I34, i5: v.I5,
+        u3: v.U3, u4: v.U4, P: v.P, ts: v.tSec, E: v.E
+      };
+      const unitMap = { I: 'A', uab: 'V', P: 'W', E: 'J' };
+
+      ['r12','r34','rbc','req'].forEach(k => applyAssocStyle(k, EXPECTED_ASSOC[k], true));
+      Object.keys(valMap).forEach(k => {
+        const inp = document.getElementById('inp-' + k);
+        if (inp) {
+          inp.value = fmt(valMap[k]);
+          inp.classList.remove('border-rose-400', 'bg-rose-50');
+          inp.classList.add('border-emerald-500', 'bg-emerald-50');
+        }
+        if (unitMap[k]) document.getElementById('unit-' + k).value = unitMap[k];
+        const fb = document.getElementById('fb-' + k);
+        if (fb) fb.innerHTML = '<span class="text-emerald-700">✓ Corrigé</span>';
+      });
+
+      ['wires','equal','zeroB'].forEach(j => {
+        const b = document.getElementById('just-' + j);
+        b.className = (j === 'wires')
+          ? 'just-btn text-left px-3 py-2 rounded-lg text-xs border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold cursor-pointer'
+          : 'just-btn text-left px-3 py-2 rounded-lg text-xs border border-slate-200 bg-white text-slate-400 cursor-pointer';
+      });
+      document.getElementById('fb-justif').innerHTML = '<span class="text-emerald-700">✓ Corrigé</span>';
+
+      const setSol = (id, html) => {
+        const box = document.getElementById('sol-' + id);
+        box.innerHTML = html;
+        box.classList.remove('hidden');
+      };
+      setSol('r12', `1/R₁₂ = 1/${fmt(v.R1)} + 1/${fmt(v.R2)} ⇒ R₁₂ = <strong>${fmt(v.R12)} Ω</strong>`);
+      setSol('r34', `R₃₄ = R₃ + R₄ = ${fmt(v.R3)} + ${fmt(v.R4)} = <strong>${fmt(v.R34)} Ω</strong>`);
+      setSol('rbc', `1/R_BC = 1/${fmt(v.R34)} + 1/${fmt(v.R5)} ⇒ R_BC = <strong>${fmt(v.RBC)} Ω</strong>`);
+      setSol('req', `R_éq = R₁₂ + R_BC = ${fmt(v.R12)} + ${fmt(v.RBC)} = <strong>${fmt(v.Req)} Ω</strong>`);
+      setSol('I',   `I = U_PN / R_éq = ${fmt(v.Upn)} / ${fmt(v.Req)} = <strong>${fmt(v.I)} A</strong>`);
+      setSol('2b',  `U_AB = R₁₂ · I = ${fmt(v.R12)} × ${fmt(v.I)} = <strong>${fmt(v.Uab)} V</strong> &nbsp;|&nbsp; U_BC = U_PN − U_AB = ${fmt(v.Upn)} − ${fmt(v.Uab)} = <strong>${fmt(v.Ubc)} V</strong>`);
+      setSol('2c',  `I₁ = U_AB / R₁ = ${fmt(v.Uab)} / ${fmt(v.R1)} = <strong>${fmt(v.I1)} A</strong> &nbsp;|&nbsp; I₂ = U_AB / R₂ = ${fmt(v.Uab)} / ${fmt(v.R2)} = <strong>${fmt(v.I2)} A</strong>`);
+      setSol('2d',  `I₃₄ = U_BC / R₃₄ = ${fmt(v.Ubc)} / ${fmt(v.R34)} = <strong>${fmt(v.I34)} A</strong> &nbsp;|&nbsp; I₅ = U_BC / R₅ = ${fmt(v.Ubc)} / ${fmt(v.R5)} = <strong>${fmt(v.I5)} A</strong>`);
+      setSol('2e',  `U₃ = R₃ · I₃₄ = ${fmt(v.R3)} × ${fmt(v.I34)} = <strong>${fmt(v.U3)} V</strong> &nbsp;|&nbsp; U₄ = R₄ · I₃₄ = ${fmt(v.R4)} × ${fmt(v.I34)} = <strong>${fmt(v.U4)} V</strong>`);
+      setSol('P',   `P = U_PN · I = ${fmt(v.Upn)} × ${fmt(v.I)} = <strong>${fmt(v.P)} W</strong>`);
+      setSol('E',   `t = ${fmt(v.tMin)} × 60 = <strong>${fmt(v.tSec)} s</strong> &nbsp;|&nbsp; E = P · t = ${fmt(v.P)} × ${fmt(v.tSec)} = <strong>${fmt(v.E)} J</strong> (= ${fmt(v.E / 1000)} kJ)`);
+
+      updateVerificationBadges();
+    }
+
+    function openResetModal() {
+      openModal(
+        'Réinitialiser cette série ?',
+        `Toutes tes réponses saisies pour la ${VARIANTS[currentVarKey].name} seront effacées.`,
+        () => {
+          teacherMode = false;
+          document.getElementById('teacher-btn-label').textContent = 'Mode Correction';
+          document.getElementById('btn-teacher-mode').className = 'px-3 py-2 rounded-xl text-xs font-semibold border border-blue-200 bg-blue-50 text-blue-800 hover:bg-blue-100 transition flex items-center gap-1.5 cursor-pointer';
+          initVariantProgress(currentVarKey);
+          clearVisualInputsOnly();
+          setStage(0);
+          updateVerificationBadges();
+          updateProgressAndSynthesis();
+        }
+      );
+    }
+
+    // Allow pressing Enter inside any input to validate immediately
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && e.target && e.target.id && e.target.id.startsWith('inp-')) {
+        const key = e.target.id.replace('inp-', '');
+        checkStep(key);
+      }
+    });
+
+    // Initial boot
+    window.onload = function () {
+      let savedDark = false;
+      try {
+        savedDark = localStorage.getItem('fiche2_ch4_theme') === 'dark';
+      } catch (e) {}
+      switchVariant('SA');
+      setStage(0);
+      applyTheme(savedDark);
+    };
+  </script>
+</body>
+</html>
